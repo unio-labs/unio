@@ -135,6 +135,6 @@ Users pay per key; there is no account balance. A key costs the per-1M-token pri
 - `src/lib/platforms.ts`: the setup guides. `src/lib/payments.ts`: key prices, fee and payment rules. `src/server/key-price.ts`: pricing a key from the live catalogue. `src/lib/usdc-checkout.ts`: the browser side of checkout. `src/server/usdc.ts`: checking a payment on Base.
 - `src/lib/wallet-list.ts`, `src/components/wallet/wallet-logos.ts`: the wallets in the connect dialog, their install links and logos (from RainbowKit, MIT).
 - `src/components/SiteNav.tsx`, `SiteFooter.tsx`, `Logo.tsx`, `Backdrop.tsx`, `PageShell.tsx`, `Landing.tsx`: shared nav, footer, logo and background, inner-page frame, landing page.
-- `src/lib/social.ts`: the official X account and an optional `telegram` address. Set it and its link appears in the footer and docs.
+- `src/lib/social.ts`: the official X account, the GitHub repository and an optional `telegram` address. Set it and its link appears in the footer and docs.
 - `public/unio-logo.svg`, `public/unio-icon.png`: the browser and phone icons.
 - `unio-app/`: the design files the look comes from. Not part of the app.

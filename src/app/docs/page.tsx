@@ -9,6 +9,7 @@ import CodeBlock from "@/components/integrations/CodeBlock";
 import { API_BASE_URL, EXAMPLE_MODEL, ROUTER_MODEL } from "@/lib/integrations";
 import { REQUESTS_PER_MILLION, ROUTING_FEE_PERCENT, formatDollars, paymentQuote } from "@/lib/payments";
 import { MAX_STACK } from "@/lib/smart-router";
+import { SOCIAL } from "@/lib/social";
 import { getCatalogue } from "@/server/models";
 
 export const metadata: Metadata = {
@@ -395,6 +396,10 @@ export default function DocsPage() {
           <Section index={6}>
             <p>Building with Unio? Follow us for updates and support.</p>
             <SocialLinks />
+            <p>
+              Unio is open source. Browse the code, report issues or contribute on{" "}
+              <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
             <h3>Community Programs</h3>
             <ol className="dc-programs">
               <li>

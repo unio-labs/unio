@@ -35,7 +35,7 @@ describe("every page", () => {
     expect(text(primary).trim()).toBe(path === "/" ? "Models Integrations Docs Pricing Coming Soon" : "Home Router Integrations Docs Coming Soon");
     expect(out.indexOf("Connect Wallet", out.indexOf(primary))).toBeGreaterThan(0);
     expect(out).not.toMatch(OLD_NAME);
-    expect(out).not.toMatch(/github|Robinhood|class="ca\b/i);
+    expect(out).not.toMatch(/Robinhood|class="ca\b/i);
     expect(text(out)).not.toMatch(/\bdevs?\b|playground/i);
 
     const routes = new Set(PAGES.map(([p]) => p));
@@ -166,13 +166,15 @@ describe("/docs", () => {
 
 describe("official links", () => {
   const X_LINK = /<a class="social__link" href="https:\/\/x\.com\/unio_ia" target="_blank" rel="noopener noreferrer"[^>]*>.*?<\/a>/g;
+  const GITHUB_LINK = /<a class="social__link" href="https:\/\/github\.com\/unio-labs\/unio" target="_blank" rel="noopener noreferrer" aria-label="Unio on GitHub">.*?<\/a>/g;
 
-  it.each(PAGES)("%s has one footer with the logo and the X account", (path, Page) => {
+  it.each(PAGES)("%s has one footer with the logo, the X account and the GitHub repository", (path, Page) => {
     const footers = page(path, Page).match(/<footer.*?<\/footer>/g)!;
     expect(footers).toHaveLength(1);
     expect(footers[0]).toMatch(/<div class="logo footer__brand"><svg.*?<\/svg>Unio<\/div>/);
-    expect(footers[0].match(/<a /g)).toHaveLength(1);
+    expect(footers[0].match(/<a /g)).toHaveLength(2);
     expect(text(footers[0].match(X_LINK)![0]).trim()).toBe("@unio_ia");
+    expect(text(footers[0].match(GITHUB_LINK)![0]).trim()).toBe("unio-labs/unio");
   });
 
   it("are in the docs, in a section the sidebar links to", () => {
@@ -180,15 +182,17 @@ describe("official links", () => {
     expect(out.match(/<nav class="dc-nav".*?<\/nav>/)![0]).toContain('href="#community"');
     const community = out.match(/<section id="community".*?<\/section>/)![0];
     expect(community.match(X_LINK)).toHaveLength(1);
+    expect(community.match(GITHUB_LINK)).toHaveLength(1);
+    expect(text(community)).toContain("Unio is open source. Browse the code, report issues or contribute on GitHub");
   });
 
   it("show an optional account only once it is set", () => {
-    expect(socialLinks().map((l) => l.id)).toEqual(["x"]);
-    expect(socialLinks({ ...SOCIAL, telegram: "" }).map((l) => l.id)).toEqual(["x"]);
+    expect(socialLinks().map((l) => l.id)).toEqual(["x", "github"]);
+    expect(socialLinks({ ...SOCIAL, telegram: "" }).map((l) => l.id)).toEqual(["x", "github"]);
     const links = socialLinks({ ...SOCIAL, telegram: "https://t.me/example" });
     const out = html(createElement(SocialLinks, { links }));
-    expect(out.match(/<svg/g)).toHaveLength(2);
-    expect(text(out).trim()).toBe("@unio_ia Telegram");
+    expect(out.match(/<svg/g)).toHaveLength(3);
+    expect(text(out).trim()).toBe("@unio_ia unio-labs/unio Telegram");
     expect(out).toContain('href="https://t.me/example"');
   });
 });
