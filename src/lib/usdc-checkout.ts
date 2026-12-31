@@ -128,7 +128,7 @@ export interface PendingPayment {
 }
 
 const storeKey = (owner: string) => `unio:payments:${owner.toLowerCase()}`;
-/** Where payments were kept before the rename to Unio. */
+/** Where payments were kept in an earlier version. */
 const oldStoreKey = (owner: string) => `triage:payments:${owner.toLowerCase()}`;
 
 function readPayments(key: string): PendingPayment[] {

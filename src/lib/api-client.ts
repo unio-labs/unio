@@ -10,7 +10,7 @@ import { MAX_STACK, PREFERRED_FREE, type JobId, type KeyStack, type KnownModel, 
 import type { PaymentRequiredResponse } from "@/lib/payments";
 import { WALLET_REQUIRED, type NonceResponse, type SessionResponse, type VerifyRequest } from "@/lib/auth";
 import type { ApiError, ApiIssue } from "@/lib/api";
-import type { ListModelsResponse } from "@/types/triage";
+import type { ListModelsResponse } from "@/types/unio";
 
 const BASE = "/api/v1";
 

@@ -13,7 +13,7 @@ import type {
   TrapCase,
   TrapCategory,
   TrapCategoryScores,
-} from "@/types/triage";
+} from "@/types/unio";
 
 /* ------------------------------------------------------------------ */
 /* Anonymised trap cases                                               */

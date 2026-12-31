@@ -10,6 +10,7 @@ import { db } from "@/server/db";
 import { resetCatalogue } from "@/server/models";
 import { supabaseHeaders } from "@/server/supabase";
 import { get, json, mintKey, mockProviders, post, signedIn, wallet, type SentRequest } from "./helpers";
+import { OLD_NAME } from "./old-name";
 
 const DB_KEY = "sb_secret_service";
 const OWN = "sk-or-v1-users-own-key";
@@ -153,14 +154,14 @@ describe("key storage", () => {
     expect(JSON.stringify([supa.tables, supa.calls])).not.toContain(secret);
   });
 
-  it("finds keys saved before the rename by the same hash, and lists them without the old name", async () => {
+  it("finds keys in the older format by the same hash, and lists them without its brand", async () => {
     setup();
     const { key, secret } = await mintKey(wallet("gateway_1"), { brand: "trg_sk_" });
     expect(supa.tables.triage_api_keys[0]).toMatchObject({ key_prefix: `${secret.slice(0, 11)}...`, key_hash: sha256(secret) });
     expect((await chat(secret)).status).toBe(200);
     const listed = await (await listKeys(get("", as("gateway_1")))).text();
     expect(JSON.parse(listed).keys[0]).toMatchObject({ id: key.id, prefix: `${secret.slice(4, 11)}...`, requestCount: 1 });
-    expect(listed).not.toMatch(/trg_|triage/i);
+    expect(listed).not.toMatch(OLD_NAME);
   });
 
   it("refuses a cap or price chosen by the caller", async () => {
@@ -225,7 +226,7 @@ describe("POST /chat/completions: who may call it", () => {
     expect((await chat(secret, {}, { "X-OpenRouter-Key": OWN })).status).toBe(200);
   });
 
-  it.each(["https://www.unio.site", "https://triage-two-eta.vercel.app"])("answers CORS preflights on %s", (site) => {
+  it.each(["https://www.unio.site", "https://another-host.example"])("answers CORS preflights on %s", (site) => {
     const res = OPTIONS(new Request(`${site}/api/v1/chat/completions`, { headers: { Origin: site, "Access-Control-Request-Headers": "authorization,x-stainless-os" } }));
     expect(res.status).toBe(204);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");

@@ -1,5 +1,5 @@
 /** One realistic prompt for each complexity tier. */
-import type { ComplexityTierId } from "@/types/triage";
+import type { ComplexityTierId } from "@/types/unio";
 
 export const STARTER_PROMPTS: { id: string; tier: ComplexityTierId; prompt: string }[] = [
   {

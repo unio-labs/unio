@@ -6,7 +6,7 @@
  * exist, load them here (from a database or a published file) and both the
  * page and the API pick them up.
  */
-import type { LeaderboardResponse } from "@/types/triage";
+import type { LeaderboardResponse } from "@/types/unio";
 import { leaderboardDataset, leaderboardModels } from "@/lib/mock-data";
 
 export async function getLeaderboard(): Promise<LeaderboardResponse> {

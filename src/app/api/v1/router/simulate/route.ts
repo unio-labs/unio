@@ -13,7 +13,7 @@
  */
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import type { RouteDecision, RouterSimulateRequest } from "@/types/triage";
+import type { RouteDecision, RouterSimulateRequest } from "@/types/unio";
 import { routingPolicies } from "@/lib/mock-data";
 import { newRequestId, simulateRoute } from "@/lib/router-sim";
 import { apiError, parseJsonBody } from "@/lib/api";
@@ -25,7 +25,7 @@ const PROMPT_MAX = 2000;
 
 const POLICY_IDS = routingPolicies.map((p) => p.id) as [string, ...string[]];
 
-/** payWithTriage is the old name of payWithUnio, still accepted. */
+/** Accepts an older name for payWithUnio. */
 function renameOldFields(body: unknown): unknown {
   if (!body || typeof body !== "object" || !("payWithTriage" in body)) return body;
   const { payWithTriage, ...rest } = body;

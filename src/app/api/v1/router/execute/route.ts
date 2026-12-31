@@ -21,7 +21,7 @@
  */
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import type { ByokProvider, RouterExecuteRequest } from "@/types/triage";
+import type { ByokProvider, RouterExecuteRequest } from "@/types/unio";
 import { apiError, parseJsonBody } from "@/lib/api";
 import { routingPolicies } from "@/lib/mock-data";
 import { requireWallet } from "@/server/auth";

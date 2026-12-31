@@ -3,11 +3,11 @@
  *
  * SIMULATED: nothing is signed or settled on-chain.
  */
-import type { X402Quote } from "@/types/triage";
+import type { X402Quote } from "@/types/unio";
 import { API_BASE_URL, ROUTER_MODEL } from "@/lib/integrations";
 import { PHASE2_TOKEN_ENABLED } from "@/lib/features";
 import { USDC_ADDRESS, treasuryWallet } from "@/lib/payments";
-import { TRIAGE_DISCOUNT_PCT } from "@/lib/router-sim";
+import { UNIO_DISCOUNT_PCT } from "@/lib/router-sim";
 
 export const X402_VERSION = 2;
 /** Base mainnet as a CAIP-2 chain id. */
@@ -16,7 +16,7 @@ export const BASE_NETWORK = "eip155:8453";
 /** Sandbox price of one routed request, in USD. */
 export const PRICE_PER_REQUEST_USD = 0.01;
 /** SIMULATED reference price used to convert USD into $UNIO. */
-export const TRIAGE_REFERENCE_PRICE_USD = 0.04;
+export const UNIO_REFERENCE_PRICE_USD = 0.04;
 /** Where payments go: the real treasury, or this name in its place until one is set up. */
 export const payTo = (): string => treasuryWallet() ?? "UNIO_TREASURY_WALLET";
 export const RESOURCE_URL = `${API_BASE_URL}/chat/completions`;
@@ -57,7 +57,7 @@ export const ASSETS: Record<PayAsset, AssetInfo> = {
     address: "UNIO_TOKEN_ADDRESS",
     decimals: 18,
     eip712: { name: "UNIO", version: "1" },
-    discountPct: TRIAGE_DISCOUNT_PCT,
+    discountPct: UNIO_DISCOUNT_PCT,
     placeholder: true,
   },
 };
@@ -82,7 +82,7 @@ export function atomicAmount(asset: PayAsset): string {
   const a = ASSETS[asset];
   const scale = BigInt(10) ** BigInt(a.decimals);
   if (a.id === "usdc") return ((microUsd(a) * scale) / MICRO).toString();
-  const priceMicro = BigInt(Math.round(TRIAGE_REFERENCE_PRICE_USD * 1_000_000));
+  const priceMicro = BigInt(Math.round(UNIO_REFERENCE_PRICE_USD * 1_000_000));
   return ((microUsd(a) * scale) / priceMicro).toString();
 }
 

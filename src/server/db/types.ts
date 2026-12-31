@@ -6,7 +6,7 @@
  * memory; ./supabase.ts implements API keys, usage logs and payments in
  * Postgres.
  */
-import type { ScamTestSubmission, SubmissionStatus } from "@/types/triage";
+import type { ScamTestSubmission, SubmissionStatus } from "@/types/unio";
 import type { ApiKeyRecord } from "@/lib/integrations";
 import type { PaymentRecord } from "@/lib/payments";
 import type { KeyStack } from "@/lib/smart-router";

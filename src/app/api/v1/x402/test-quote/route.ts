@@ -11,7 +11,7 @@
  * Answers 404 unless NEXT_PUBLIC_ENABLE_PHASE2_TOKEN is "true".
  */
 import { NextResponse } from "next/server";
-import type { X402TestQuoteResponse } from "@/types/triage";
+import type { X402TestQuoteResponse } from "@/types/unio";
 import { PAY_ASSETS, buildQuote, encodeHeader, newSession, paymentRequired, type PayAsset } from "@/lib/x402";
 import { apiError, whenEnabled } from "@/lib/api";
 import { PHASE2_TOKEN_ENABLED } from "@/lib/features";
@@ -24,7 +24,7 @@ const CORS = {
 
 function get(req: Request) {
   const sent = new URL(req.url).searchParams.get("asset")?.toLowerCase() ?? "usdc";
-  // The token's name before the rename to Unio, still accepted.
+  // An older name for the token, still accepted.
   const asked = sent === "triage" ? "unio" : sent;
   if (!PAY_ASSETS.includes(asked as PayAsset)) {
     return apiError(400, "invalid_request", `asset must be one of: ${PAY_ASSETS.join(", ")}.`, [

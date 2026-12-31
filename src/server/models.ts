@@ -6,7 +6,7 @@
  * copy, or the built-in leaderboard models if there is none.
  */
 import { z } from "zod";
-import type { CatalogueModel, CatalogueSource, ModelSpeedTier } from "@/types/triage";
+import type { CatalogueModel, CatalogueSource, ModelSpeedTier } from "@/types/unio";
 import { leaderboardModels } from "@/lib/mock-data";
 import { PREFERRED_FREE } from "@/lib/smart-router";
 

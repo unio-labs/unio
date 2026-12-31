@@ -17,7 +17,7 @@ import type { ApiKeyRecord } from "@/lib/integrations";
 import { z } from "zod";
 import { apiError, parseJsonBody, storageError } from "@/lib/api";
 import { stackShape } from "@/lib/smart-router";
-import { keyOwners, walletRequired } from "@/server/auth";
+import { keyOwners, walletRequired, withBrowserCookie } from "@/server/auth";
 import { db } from "@/server/db";
 import { resolveStack } from "@/server/key-stack";
 import { getCatalogue, isFreeModel } from "@/server/models";
@@ -39,11 +39,11 @@ async function respond(req: Request, { params }: Ctx, run: (owner: string, id: s
   }
 }
 
-export const GET = (req: Request, ctx: Ctx) => respond(req, ctx, (owner, id) => db.apiKeys.get(owner, id));
+export const GET = withBrowserCookie((req: Request, ctx: Ctx) => respond(req, ctx, (owner, id) => db.apiKeys.get(owner, id)));
 
 const patchSchema = z.strictObject(stackShape).refine((b) => Object.values(b).some((v) => v !== undefined), "Send at least one field to change.");
 
-export async function PATCH(req: Request, { params }: Ctx) {
+async function change(req: Request, { params }: Ctx) {
   const owners = keyOwners(req);
   if (!owners.length) return walletRequired();
   const parsed = await parseJsonBody(req, patchSchema);
@@ -73,4 +73,6 @@ export async function PATCH(req: Request, { params }: Ctx) {
   }
 }
 
-export const DELETE = (req: Request, ctx: Ctx) => respond(req, ctx, (owner, id) => db.apiKeys.revoke(owner, id));
+export const PATCH = withBrowserCookie(change);
+
+export const DELETE = withBrowserCookie((req: Request, ctx: Ctx) => respond(req, ctx, (owner, id) => db.apiKeys.revoke(owner, id)));

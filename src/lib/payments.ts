@@ -98,7 +98,7 @@ export interface PaymentRequiredResponse {
   quote: Omit<PaymentQuote, "atomic">;
 }
 
-/** One row of triage_payments. */
+/** One row of the payments table. */
 export interface PaymentRecord {
   ownerWallet: string;
   apiKeyId: string;

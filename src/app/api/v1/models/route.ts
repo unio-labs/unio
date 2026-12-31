@@ -7,7 +7,7 @@
  * with sample prices.
  */
 import { NextResponse } from "next/server";
-import type { ListModelsResponse, ModelSpeedTier } from "@/types/triage";
+import type { ListModelsResponse, ModelSpeedTier } from "@/types/unio";
 import { apiError } from "@/lib/api";
 import { filterModels, getCatalogue, publicSource } from "@/server/models";
 import { listModels } from "@/server/ranker";

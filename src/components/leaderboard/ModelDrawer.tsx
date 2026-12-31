@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { LeaderboardModel, TrapCategory } from "@/types/triage";
+import type { LeaderboardModel, TrapCategory } from "@/types/unio";
 import {
   TRAP_CATEGORY_LABEL,
   formatCost,

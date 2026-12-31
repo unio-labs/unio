@@ -11,8 +11,8 @@ import { createMemoryDatabase } from "./memory";
 import { supabaseApiKeys, supabasePayments, supabaseUsageLogs } from "./supabase";
 
 // Kept on globalThis so the data survives the dev server reloading files.
-const g = globalThis as typeof globalThis & { __triageDb?: Database };
-const memory = (g.__triageDb ??= createMemoryDatabase());
+const g = globalThis as typeof globalThis & { __unioDb?: Database };
+const memory = (g.__unioDb ??= createMemoryDatabase());
 
 /** True when API keys survive a restart. */
 export const isPersistent = () => supabaseConfig() !== null;

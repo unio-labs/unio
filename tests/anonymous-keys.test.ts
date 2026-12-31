@@ -4,7 +4,7 @@ import { DELETE as revokeKey, GET as getKey, PATCH as patchKey } from "@/app/api
 import { ANONYMOUS_KEY_LIMIT, GET as listKeys, POST as createKey } from "@/app/api/v1/keys/route";
 import { createKeySchema, defaultKeyName, type ApiKeyRecord } from "@/lib/integrations";
 import { JOB_IDS } from "@/lib/smart-router";
-import { BROWSER_COOKIE, SESSION_COOKIE } from "@/server/auth";
+import { BROWSER_COOKIE, OLD_BROWSER_COOKIE, SESSION_COOKIE } from "@/server/auth";
 import { resetCounters } from "@/server/counters";
 import { resetCatalogue } from "@/server/models";
 import { get, mockProviders, post, signedIn, wallet } from "./helpers";
@@ -84,6 +84,35 @@ describe("free keys without a wallet", () => {
     for (const Cookie of [`${BROWSER_COOKIE}=${id}`, `${BROWSER_COOKIE}=${id}.${"0".repeat(64)}`, `${BROWSER_COOKIE}=${address}.${"0".repeat(64)}`, `${BROWSER_COOKIE}=${session}`, `${SESSION_COOKIE}=${value}`]) {
       expect(await keysOf({ Cookie }), Cookie).toEqual([]);
     }
+  });
+
+  it("survive the cookie's new name: the older cookie works and is copied to the current one", async () => {
+    const made = await make();
+    const { id } = (await made.clone().json()).key;
+    const current = cookieOf(made);
+    const fresh = made.headers.get("set-cookie")!.replace(/Expires=[^;]+/, "");
+    const older = { Cookie: current.Cookie.replace(BROWSER_COOKIE, OLD_BROWSER_COOKIE) };
+    const both = { Cookie: `${older.Cookie}; ${signedIn(wallet("anon_older_cookie")).Cookie}` };
+    const answers = [
+      await listKeys(get("", older)),
+      await getKey(get("", older), ctx(id)),
+      await patchKey(post({ job: "coding" }, older), ctx(id)),
+      await make(FREE, older),
+      await make(FREE, both),
+      await revokeKey(get("", older), ctx(id)),
+    ];
+    expect(answers.map((r) => r.status)).toEqual([200, 200, 200, 201, 201, 200]);
+    // Same value and settings as a new cookie
+    for (const res of answers) expect(res.headers.get("set-cookie")?.replace(/Expires=[^;]+/, "")).toBe(fresh);
+    expect((await keysOf(current)).map((k) => k.id)).toEqual((await keysOf(older)).map((k) => k.id));
+
+    // With both cookies the current one wins, and a forged older one is ignored
+    const other = cookieOf(await make());
+    expect(await keysOf({ Cookie: `${older.Cookie}; ${other.Cookie}` })).toHaveLength(1);
+    expect((await getKey(get("", { Cookie: `${older.Cookie}; ${current.Cookie}` }), ctx(id))).headers.get("set-cookie")).toBeNull();
+    const forged = await listKeys(get("", { Cookie: `${OLD_BROWSER_COOKIE}=anon_${"0".repeat(32)}.${"0".repeat(64)}` }));
+    expect((await forged.json()).keys).toEqual([]);
+    expect(forged.headers.get("set-cookie")).toBeNull();
   });
 
   it("never include paid models, with or without a transaction", async () => {

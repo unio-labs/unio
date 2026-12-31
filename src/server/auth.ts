@@ -14,7 +14,9 @@ import { WALLET_REQUIRED } from "@/lib/auth";
 import { countInMemory, countShared } from "@/server/counters";
 
 export const SESSION_COOKIE = "triage_session";
-export const BROWSER_COOKIE = "triage_browser";
+export const BROWSER_COOKIE = "unio_browser";
+/** An earlier name for the same cookie. Still read, so no browser loses its free keys. */
+export const OLD_BROWSER_COOKIE = "triage_browser";
 export const NONCE_TTL_MS = 5 * 60_000;
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60_000;
 /** The longest browsers allow. Each visit to the keys list starts it again. */
@@ -159,11 +161,14 @@ const BROWSER_ID_RE = /^anon_[0-9a-f]{32}$/;
 
 export const newBrowserId = () => `anon_${randomBytes(16).toString("hex")}`;
 
-/** This browser's id, or null if it has never made a key without a wallet. */
-export function browserId(req: Request): string | null {
-  const [id, signature, ...rest] = (readCookie(req, BROWSER_COOKIE) ?? "").split(".");
+/** The id in one browser cookie, or null if it is missing or not signed by this server. */
+function readBrowserId(req: Request, cookie: string): string | null {
+  const [id, signature, ...rest] = (readCookie(req, cookie) ?? "").split(".");
   return signature && !rest.length && BROWSER_ID_RE.test(id) && signatureMatches("browser", id, signature) ? id : null;
 }
+
+/** This browser's id, or null if it has never made a key without a wallet. */
+export const browserId = (req: Request): string | null => readBrowserId(req, BROWSER_COOKIE) ?? readBrowserId(req, OLD_BROWSER_COOKIE);
 
 export function setBrowserCookie(res: NextResponse, id: string) {
   res.cookies.set(BROWSER_COOKIE, `${id}.${sign("browser", id)}`, {
@@ -174,6 +179,16 @@ export function setBrowserCookie(res: NextResponse, id: string) {
     maxAge: BROWSER_TTL_SECONDS,
   });
 }
+
+/** Wraps a route so that a browser with only the older cookie gets the current one, with the same value. */
+export const withBrowserCookie =
+  <Args extends unknown[]>(handler: (req: Request, ...args: Args) => Promise<NextResponse>) =>
+  async (req: Request, ...args: Args): Promise<NextResponse> => {
+    const res = await handler(req, ...args);
+    const id = readBrowserId(req, BROWSER_COOKIE) ? null : readBrowserId(req, OLD_BROWSER_COOKIE);
+    if (id) setBrowserCookie(res, id);
+    return res;
+  };
 
 /** Whose keys a request may see and change: the signed-in wallet's, then this browser's own free ones. */
 export const keyOwners = (req: Request): string[] => [sessionWallet(req), browserId(req)].filter((o) => o !== null);

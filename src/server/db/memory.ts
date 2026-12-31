@@ -8,7 +8,7 @@
  * Every value is copied on the way in and out, so callers can't change
  * stored data by accident (a real database behaves the same way).
  */
-import type { ScamTestSubmission } from "@/types/triage";
+import type { ScamTestSubmission } from "@/types/unio";
 import type { ApiKeyRecord } from "@/lib/integrations";
 import type { PaymentRecord } from "@/lib/payments";
 import type { KeyStack } from "@/lib/smart-router";

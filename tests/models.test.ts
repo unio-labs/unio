@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/v1/models/route";
 import { resetCatalogue, speedTier } from "@/server/models";
-import type { ListModelsResponse } from "@/types/triage";
+import type { ListModelsResponse } from "@/types/unio";
 import { get, json, openRouterList } from "./helpers";
 
 const list = async (query = ""): Promise<ListModelsResponse> => (await GET(get(query))).json();

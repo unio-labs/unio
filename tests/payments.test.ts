@@ -156,7 +156,7 @@ describe("paying from the wallet", () => {
     expect(savePending(ME, tx(1), null)).toEqual([]);
   });
 
-  describe("payments saved under the old name", () => {
+  describe("payments saved by an earlier version", () => {
     const [OLD, NEW] = [`triage:payments:${ME.toLowerCase()}`, `unio:payments:${ME.toLowerCase()}`];
     const [a, b] = [1, 2].map((n) => ({ txHash: tx(n), totalUsd: n }));
     const browser = (saved: Record<string, unknown>, full = false) => {

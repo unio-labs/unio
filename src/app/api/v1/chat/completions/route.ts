@@ -11,7 +11,7 @@
  *
  * Error messages never name the upstream provider.
  *
- * Names from before the rename to Unio still work: see src/server/legacy-names.ts.
+ * Older key, model and header formats still work: see src/server/legacy-names.ts.
  *
  * Optional headers:
  *   X-Unio-Policy    lowest-cost | balanced | max-security. Only for keys saved

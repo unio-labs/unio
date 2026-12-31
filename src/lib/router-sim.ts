@@ -10,11 +10,11 @@ import type {
   RouteDecision,
   RouterSimulateRequest,
   RoutingPolicy,
-} from "@/types/triage";
+} from "@/types/unio";
 import { defaultRoutingPolicy, getModelById, getTier, leaderboardModels, routingPolicies } from "@/lib/mock-data";
 
 /** Discount for paying with $UNIO, in percent. */
-export const TRIAGE_DISCOUNT_PCT = 30;
+export const UNIO_DISCOUNT_PCT = 30;
 /** Time lost waiting for the first-choice model before failing over. */
 export const FAILOVER_PENALTY_MS = 900;
 /** Time the classifier adds to every request. */
@@ -258,7 +258,7 @@ export function simulateRoute(req: RouterSimulateRequest, meta: DecisionMeta): R
   }
 
   const tokens = estimateTokens(req.prompt, c.tier);
-  const discount = req.payWithUnio ? TRIAGE_DISCOUNT_PCT : 0;
+  const discount = req.payWithUnio ? UNIO_DISCOUNT_PCT : 0;
   const cost = costUsd(chosen, tokens, discount);
   const baseline = costUsd(frontierBaseline, tokens);
 

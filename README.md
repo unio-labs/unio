@@ -49,7 +49,7 @@ Every page can be browsed freely. Free keys can be made and managed without a wa
 | `POST /api/v1/auth/logout` | Clears the cookie. |
 
 - `/api/v1/router/simulate` and `/api/v1/router/execute` answer 401 `wallet_required` without a session (`requireWallet` in `src/server/auth.ts`), and so does `POST /api/v1/keys` for paid models.
-- A free key made without a session belongs to the browser: a signed `triage_browser` cookie (HttpOnly, Secure, SameSite=Lax, 400 days) holds a random id, saved as `anon_…` in `owner_wallet`. A signed-in wallet also sees the browser's free keys, but they don't move to it. Losing the cookie, or changing the signing secret, leaves these keys working but unmanageable.
+- A free key made without a session belongs to the browser: a signed `unio_browser` cookie (HttpOnly, Secure, SameSite=Lax, 400 days) holds a random id, saved as `anon_…` in `owner_wallet`. A signed-in wallet also sees the browser's free keys, but they don't move to it. Losing the cookie, or changing the signing secret, leaves these keys working but unmanageable.
 - `/api/v1/chat/completions` takes API keys, not cookies.
 - Sessions are signed with `AUTH_SESSION_SECRET`, or `SUPABASE_SERVICE_ROLE_KEY` if that's blank. With neither, a public default is used, which is only fit for local development.
 - Only ordinary wallet accounts can sign in. Smart-contract wallets (ERC-1271) would need an RPC call to check.
@@ -91,7 +91,7 @@ One `unio_sk_...` key, created on `/router`, works with any OpenAI SDK at `https
 - **Streaming**: `stream: true` works, but the answer arrives in one piece.
 - **Errors** use OpenAI's format: 401 missing, invalid or revoked key; 402 spend cap reached; 400 `secret_detected`.
 
-Keys and usage metadata are saved in Supabase (`triage_api_keys`, `triage_usage_logs`) when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set, and in server memory otherwise. Prompts and answers are never saved. Each key belongs to the wallet in its `owner_wallet` column, and only that wallet can list, edit or revoke it. **Run `supabase/migrations/20261223000000_api_key_owner_wallet.sql` in Supabase's SQL editor before deploying**; without the column, `/api/v1/keys` answers 503. Keys made before it keep working but have no owner, so they can't be managed on the site. A new setup also needs `supabase/migrations/20261223120000_api_key_model_stack.sql`, which adds the job, priorities and model columns.
+Keys and usage metadata are saved in Supabase (the API keys table and the usage logs table) when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set, and in server memory otherwise. Prompts and answers are never saved. Each key belongs to the wallet in its `owner_wallet` column, and only that wallet can list, edit or revoke it. **Run `supabase/migrations/20261223000000_api_key_owner_wallet.sql` in Supabase's SQL editor before deploying**; without the column, `/api/v1/keys` answers 503. Keys made before it keep working but have no owner, so they can't be managed on the site. A new setup also needs `supabase/migrations/20261223120000_api_key_model_stack.sql`, which adds the job, priorities and model columns.
 
 ### Limits
 
@@ -110,7 +110,7 @@ Users pay per key; there is no account balance. A key costs the per-1M-token pri
 
 - Set `NEXT_PUBLIC_TREASURY_WALLET` to turn checkout on, then redeploy. While it's blank, only free keys can be made: the page disables paid ones and `POST /api/v1/keys` answers 503 `payments_not_configured`.
 - `POST /api/v1/keys` works out the price itself. For paid models without a `txHash` it answers 402 `payment_required` with the `quote`. With one, it reads the transaction on Base and only makes the key if the signed-in wallet sent at least the total in USDC to the treasury. Each transaction makes one key.
-- The payment is saved in `triage_payments` before the key is made. If making the key then fails, sending the same `txHash` again finishes it.
+- The payment is saved in the payments table before the key is made. If making the key then fails, sending the same `txHash` again finishes it.
 - If something fails after paying, the payment is kept in the browser and used on the next try, so nobody pays twice.
 - **Before turning on paid keys**, run `supabase/migrations/20261223180000_payments.sql` and then `supabase/migrations/20261223210000_dynamic_key_prices.sql` in Supabase's SQL editor. The first adds the unique index that stops one payment being used twice; the second lets amounts have six decimals and lets a payment be saved before its key.
 - The spend cap is checked before each request, and any model can be asked for by name, so requests that run together can take a key past its cap. `DAILY_LIVE_REQUEST_CAP` and your OpenRouter credit limit are the backstops.
@@ -119,7 +119,7 @@ Users pay per key; there is no account balance. A key costs the per-1M-token pri
 
 - `src/app/globals.css`: the theme. Every colour, the background, the glass, the glows, Inter and the primary button. Change colours here only.
 - `src/styles/pages.css`, `src/styles/leaderboard.css`, `src/styles/router.css`, `src/styles/integrations.css`, `src/styles/wallet.css`, `src/styles/home.css`, `src/styles/docs.css`, `src/styles/footer.css`: the pages and shared pieces, using only the theme’s variables for colours (`home.css` also has the landing animation’s own). A test checks this.
-- `src/types/triage.ts`: shared types (`LeaderboardModel`, `ComplexityTier`, `RoutingPolicy`, `RouteDecision`, `X402Quote`, `ScamTestSubmission`, …).
+- `src/types/unio.ts`: shared types (`LeaderboardModel`, `ComplexityTier`, `RoutingPolicy`, `RouteDecision`, `X402Quote`, `ScamTestSubmission`, …).
 - `src/lib/mock-data.ts`: **sample data**. All scores, prices and latencies are placeholders; replace before launch.
 - `src/lib/leaderboard.ts`: ranking, sorting, URL params and formatting.
 - `src/components/leaderboard/`: header & freshness badge, filter bar, sortable table, detail drawer.
@@ -138,4 +138,3 @@ Users pay per key; there is no account balance. A key costs the per-1M-token pri
 - `src/lib/social.ts`: the official X account and an optional `telegram` address. Set it and its link appears in the footer and docs.
 - `public/unio-logo.svg`, `public/unio-icon.png`: the browser and phone icons.
 - `unio-app/`: the design files the look comes from. Not part of the app.
-- Old names: `src/server/legacy-names.ts` still accepts `trg_sk_` keys, the `triage/auto` model and the `X-Triage-Policy` and `X-Triage-Fallback` request headers, so existing apps keep working. Keep them out of anything people can see. `triage` also stays in database tables, cookies, signing prefixes and counter names, where a change would lose data or sign people out.
