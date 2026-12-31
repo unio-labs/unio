@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { LeaderboardModel } from "@/types/triage";
+import type { LeaderboardModel } from "@/types/unio";
 import {
   DEFAULT_DIR,
   DEFAULT_STATE,

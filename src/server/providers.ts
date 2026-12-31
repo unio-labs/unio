@@ -6,7 +6,7 @@
  * back as a ProviderError that only says what kind of problem it was.
  */
 import { z } from "zod";
-import type { ByokProvider } from "@/types/triage";
+import type { ByokProvider } from "@/types/unio";
 
 export type FailureKind = "bad_key" | "no_credit" | "rate_limited" | "timeout" | "unavailable" | "no_answer";
 

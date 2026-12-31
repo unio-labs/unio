@@ -28,7 +28,7 @@ test("no wallet and no name: one click makes, reveals and lists a free key", asy
   await expect(row).toContainText("Free key");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  const cookie = (await context.cookies()).find((c) => c.name === "triage_browser");
+  const cookie = (await context.cookies()).find((c) => c.name === "unio_browser");
   expect(cookie).toMatchObject({ httpOnly: true, secure: true, sameSite: "Lax" });
 
   // Still there after a reload, without the full key, and it can be revoked

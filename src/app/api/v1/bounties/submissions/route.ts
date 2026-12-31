@@ -15,7 +15,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAddress } from "viem";
-import type { ListSubmissionsResponse, ScamTestSubmission, SubmissionStatus } from "@/types/triage";
+import type { ListSubmissionsResponse, ScamTestSubmission, SubmissionStatus } from "@/types/unio";
 import { bountyCategory, submissionSchema } from "@/lib/token";
 import { apiError, parseJsonBody, walletAddress, whenEnabled } from "@/lib/api";
 import { PHASE2_TOKEN_ENABLED } from "@/lib/features";

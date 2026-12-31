@@ -1,4 +1,4 @@
-/** Names from before the rename to Unio: still accepted, never shown. */
+/** Older key, model and header formats: still accepted, never shown. */
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OPTIONS, POST as complete } from "@/app/api/v1/chat/completions/route";
@@ -11,8 +11,8 @@ import { isAutoModel } from "@/server/gateway";
 import { isApiKey, shownPrefix } from "@/server/legacy-names";
 import { resetCatalogue } from "@/server/models";
 import { chat, get, json, mintKey, mockProviders, post, wallet, type SentRequest } from "./helpers";
+import { OLD_NAME } from "./old-name";
 
-const OLD_NAME = /triage|trg_/i;
 const HEX = "0123456789abcdef".repeat(2);
 
 beforeEach(() => {
@@ -67,7 +67,7 @@ describe("API keys", () => {
 });
 
 describe("chat completions", () => {
-  it("treats triage/auto exactly like unio/auto", async () => {
+  it("treats the older model id exactly like unio/auto", async () => {
     expect(ROUTER_MODEL).toBe("unio/auto");
     expect([isAutoModel("unio/auto"), isAutoModel("triage/auto"), isAutoModel("triage/other")]).toEqual([true, true, false]);
     const sent = answering();
@@ -139,28 +139,20 @@ describe("everything else on show", () => {
   });
 
   it("only leaves old names in the source where they are internal or an alias", () => {
-    /** Each file with one, and what it may hold. Type imports and comments aren't counted. */
+    /** Each file with one, and what it may hold. Comments count too. */
     const ALLOWED: Record<string, RegExp> = {
       "server/legacy-names.ts": /trg_|triage\/auto|x-triage-/g,
       "server/auth.ts": /triage_session|triage_browser|triage:\$\{use\}/g,
       "server/counters.ts": /triage:\$\{key\}/g,
-      "server/db/index.ts": /__triageDb/g,
       "server/db/supabase.ts": /triage_(api_keys|usage_logs|payments)/g,
-      "server/ranker.ts": /TriageTier/g,
-      "types/triage.ts": /TriageTier/g,
-      "lib/router-sim.ts": /TRIAGE_DISCOUNT_PCT/g,
-      "lib/x402.ts": /TRIAGE_(DISCOUNT_PCT|REFERENCE_PRICE_USD)/g,
       "lib/usdc-checkout.ts": /triage:payments:/g,
       "app/api/v1/router/simulate/route.ts": /payWithTriage/g,
       "app/api/v1/x402/test-quote/route.ts": /"triage"/g,
     };
     for (const f of readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.(tsx?|css)$/.test(f))) {
-      const code = readFileSync(`src/${f}`, "utf8")
-        .replace(/\/\*[^]*?\*\//g, "")
-        .replace(/^\s*\/\/.*$/gm, "")
-        .replaceAll('"@/types/triage"', "")
-        .replace(ALLOWED[f] ?? /$^/, "");
+      const code = readFileSync(`src/${f}`, "utf8").replace(ALLOWED[f] ?? /$^/, "");
       expect(code, f).not.toMatch(OLD_NAME);
     }
+    expect(readFileSync("README.md", "utf8")).not.toMatch(OLD_NAME);
   });
 });

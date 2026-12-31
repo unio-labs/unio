@@ -15,6 +15,7 @@ import { API_BASE_URL } from "@/lib/integrations";
 import { PLATFORMS, readTab } from "@/lib/platforms";
 import { SOCIAL, socialLinks } from "@/lib/social";
 import { WALLETS, walletOptions } from "@/lib/wallet-list";
+import { OLD_NAME } from "./old-name";
 
 const nav = vi.hoisted(() => ({ path: "/", query: "" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.path, useSearchParams: () => new URLSearchParams(nav.query) }));
@@ -33,7 +34,8 @@ describe("every page", () => {
     const primary = out.match(/<nav class="nav__links".*?<\/nav>/)![0];
     expect(text(primary).trim()).toBe(path === "/" ? "Models Integrations Docs Pricing Coming Soon" : "Home Router Integrations Docs Coming Soon");
     expect(out.indexOf("Connect Wallet", out.indexOf(primary))).toBeGreaterThan(0);
-    expect(out).not.toMatch(/triage|trg_|github|Robinhood|class="ca\b/i);
+    expect(out).not.toMatch(OLD_NAME);
+    expect(out).not.toMatch(/github|Robinhood|class="ca\b/i);
     expect(text(out)).not.toMatch(/\bdevs?\b|playground/i);
 
     const routes = new Set(PAGES.map(([p]) => p));

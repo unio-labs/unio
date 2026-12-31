@@ -12,7 +12,7 @@
  */
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import type { ClaimSubmissionResponse } from "@/types/triage";
+import type { ClaimSubmissionResponse } from "@/types/unio";
 import { apiError, parseJsonBody, walletAddress, whenEnabled } from "@/lib/api";
 import { PHASE2_TOKEN_ENABLED } from "@/lib/features";
 import { db } from "@/server/db";

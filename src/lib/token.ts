@@ -6,7 +6,7 @@
  * they are served by /api/v1/token/tier and /api/v1/bounties/submissions.
  */
 import { z } from "zod";
-import type { BountyCategory } from "@/types/triage";
+import type { BountyCategory } from "@/types/unio";
 
 /* ------------------------------------------------------------------ */
 /* Discount tiers                                                      */

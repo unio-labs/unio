@@ -11,7 +11,7 @@ import type {
   RouteDecision,
   RouterExecuteRequest,
   RouterExecuteResponse,
-} from "@/types/triage";
+} from "@/types/unio";
 import { defaultRoutingPolicy, getModelById, leaderboardModels } from "@/lib/mock-data";
 import { candidatesFor, costUsd, getPolicy, latencyMs, newRequestId, simulateRoute } from "@/lib/router-sim";
 import { countHostedRequest } from "@/server/daily-cap";

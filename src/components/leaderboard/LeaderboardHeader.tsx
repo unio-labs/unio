@@ -1,4 +1,4 @@
-import type { LeaderboardDataset } from "@/types/triage";
+import type { LeaderboardDataset } from "@/types/unio";
 import FreshnessBadge from "./FreshnessBadge";
 
 export default function LeaderboardHeader({ dataset }: { dataset: LeaderboardDataset }) {

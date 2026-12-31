@@ -10,6 +10,7 @@ import { GET as listSubmissions, POST as submit } from "@/app/api/v1/bounties/su
 import { POST as claim } from "@/app/api/v1/bounties/submissions/[id]/claim/route";
 import { resetCatalogue } from "@/server/models";
 import { get, mockProviders, post, signedIn, wallet } from "./helpers";
+import { OLD_NAME } from "./old-name";
 
 // Runs before the imports above: the switches are read once, on import.
 vi.hoisted(() => {
@@ -40,7 +41,7 @@ describe("existing routes", () => {
     expect((await simulate(post({ prompt: "hi", policyId: "nope" }, ME))).status).toBe(400);
   });
 
-  it("POST /router/simulate takes payWithUnio, and its old name", async () => {
+  it("POST /router/simulate takes payWithUnio, and its older name", async () => {
     const send = (body: object) => simulate(post({ prompt: "hi", policyId: "balanced-default", ...body }, ME));
     const discount = async (body: object) => (await (await send(body)).json()).paymentDiscountPct;
     expect(await discount({})).toBe(0);
@@ -49,7 +50,7 @@ describe("existing routes", () => {
     expect(await discount({ payWithTriage: true, payWithUnio: false })).toBe(0);
     const bad = await send({ payWithTriage: "yes" });
     expect(bad.status).toBe(400);
-    expect(await bad.text()).not.toMatch(/triage/i);
+    expect(await bad.text()).not.toMatch(OLD_NAME);
   });
 
   it("POST /router/simulate refuses wallet secrets and never repeats them", async () => {

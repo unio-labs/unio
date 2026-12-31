@@ -8,7 +8,7 @@
  * routing fee. $0 makes a free key at once, which only runs free models and
  * needs no wallet. Paid models need a signed-in wallet and `txHash`, a USDC
  * transfer on Base from that wallet to the treasury for at least that total. It
- * is checked on-chain and saved in triage_payments before the key is made, with
+ * is checked on-chain and saved in the payments table before the key is made, with
  * the subtotal as its spend cap.
  *
  *   401 wallet_required              paid models and no signed-in wallet
@@ -43,7 +43,7 @@ import {
 } from "@/lib/integrations";
 import { parseJsonBody, apiError, storageError } from "@/lib/api";
 import { PAYMENT_CHAIN, PAYMENT_PENDING, TREASURY_MISSING_NOTICE, formatDollars, treasuryWallet, txHashSchema, type PaymentQuote } from "@/lib/payments";
-import { browserId, keyOwners, newBrowserId, sessionWallet, setBrowserCookie, walletRequired } from "@/server/auth";
+import { browserId, keyOwners, newBrowserId, sessionWallet, setBrowserCookie, walletRequired, withBrowserCookie } from "@/server/auth";
 import { clientIp } from "@/server/client-ip";
 import { countInMemory, countShared } from "@/server/counters";
 import { db, isPersistent } from "@/server/db";
@@ -152,7 +152,7 @@ async function settle(wallet: string, treasury: Address, txHash: Hex, quote: Pay
   return { keyId, creditUsd: quote.creditUsd };
 }
 
-export async function POST(req: Request) {
+async function create(req: Request) {
   const wallet = sessionWallet(req);
   // Another site's form must not be able to replace this browser's cookie.
   if (!wallet && req.headers.get("sec-fetch-site") === "cross-site") return apiError(403, "cross_site", "Create keys on the Unio site.");
@@ -211,3 +211,5 @@ export async function POST(req: Request) {
     return storageError(err);
   }
 }
+
+export const POST = withBrowserCookie(create);

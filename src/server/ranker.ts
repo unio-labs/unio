@@ -6,7 +6,7 @@
  * to run a key's saved stack. Quality comes from the benchmark results
  * OpenRouter publishes; models without any get a cautious estimate.
  */
-import type { CatalogueModel, ComplexityTierId, ListedModel, TriageTier } from "@/types/triage";
+import type { CatalogueModel, ComplexityTierId, ListedModel, UnioTier } from "@/types/unio";
 import {
   FILTERS,
   formatContext,
@@ -526,7 +526,7 @@ export function listModels(catalogue: Catalogue, now = Date.now()): ListedModel[
       const c = { model, traits: catalogue.traits.get(model.id)! };
       return {
         ...model,
-        unio_tier: qualityBadge(quality(c, undefined, best, now)).toLowerCase() as TriageTier,
+        unio_tier: qualityBadge(quality(c, undefined, best, now)).toLowerCase() as UnioTier,
         free_tier: isFree(c),
         job_tags: routable.has(model.id) ? JOBS.map((j) => j.id).filter((job) => jobFit(c, job) >= GOOD_FIT) : [],
       };

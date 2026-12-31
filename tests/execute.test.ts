@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/v1/router/execute/route";
 import { resetCatalogue } from "@/server/models";
-import type { RouterExecuteResponse } from "@/types/triage";
+import type { RouterExecuteResponse } from "@/types/unio";
 import { chat, json, mockProviders, post, signedIn, wallet } from "./helpers";
 
 const PROMPT = "What are the decimals of USDC?";

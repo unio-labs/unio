@@ -3,7 +3,7 @@
  * priority filters, ranked models, and the model stack saved with each key.
  */
 import { z } from "zod";
-import type { CatalogueSource } from "@/types/triage";
+import type { CatalogueSource } from "@/types/unio";
 
 /** Most models one key can combine. */
 export const MAX_STACK = 10;

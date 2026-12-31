@@ -1,6 +1,7 @@
 /** The launch switches: off by default, everything back when set to "true". */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { get, post } from "./helpers";
+import { OLD_NAME } from "./old-name";
 
 /** Pages that are gone, whatever the switches say. `permanent: false` is HTTP 307. */
 const GONE = [
@@ -84,6 +85,6 @@ describe("launch switches", () => {
     expect(old.status).toBe(402);
     const answer = await old.text();
     expect(JSON.parse(answer).quote.assetSymbol).toBe("UNIO");
-    expect(answer).not.toMatch(/triage/i);
+    expect(answer).not.toMatch(OLD_NAME);
   });
 });

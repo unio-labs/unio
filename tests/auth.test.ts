@@ -83,7 +83,7 @@ describe("POST /auth/verify", () => {
     expect(await session({ Cookie: `theme=dark; ${cookie.split(";")[0]}` })).toEqual({ authenticated: true, address });
   });
 
-  it.each(["www.unio.site", "triage-two-eta.vercel.app"])("signs in on %s", async (host) => {
+  it.each(["www.unio.site", "another-host.example"])("signs in on %s", async (host) => {
     const body = await signed(newAccount(), { origin: `https://${host}` });
     expect((await verify(post(body, { host }))).status).toBe(200);
   });
@@ -179,7 +179,7 @@ describe("without a signed-in wallet", () => {
     vi.stubEnv("OPENROUTER_API_KEY", "server-key");
     const { fetchMock } = mockProviders(() => new Response(null, { status: 500 }));
     const forged = { Cookie: `${SESSION_COOKIE}=0x${"1".repeat(40)}.9999999999999.${"0".repeat(64)}` };
-    for (const headers of [undefined, { "X-Triage-Owner": "owner_test_1" }, forged]) {
+    for (const headers of [undefined, { "X-Unio-Owner": "owner_test_1" }, forged]) {
       expect(await errorCode(await call(headers))).toEqual([401, "wallet_required"]);
     }
     expect(fetchMock).not.toHaveBeenCalled();

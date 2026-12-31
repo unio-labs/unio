@@ -176,11 +176,11 @@ export interface CatalogueModel {
 export type CatalogueSource = "unio-router" | "built-in";
 
 /** Unio's own rating of a model, from public benchmark results. */
-export type TriageTier = "flagship" | "strong" | "solid" | "basic";
+export type UnioTier = "flagship" | "strong" | "solid" | "basic";
 
 /** One model in GET /api/v1/models, with how Unio routes to it. */
 export interface ListedModel extends CatalogueModel {
-  unio_tier: TriageTier;
+  unio_tier: UnioTier;
   /** Costs $0 to run, so a free key can use it. */
   free_tier: boolean;
   /** The Smart Router jobs it is a good fit for. Empty if the router never picks it. */

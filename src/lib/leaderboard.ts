@@ -1,4 +1,4 @@
-import type { LeaderboardModel, TrapCategory, TrapCategoryScores } from "@/types/triage";
+import type { LeaderboardModel, TrapCategory, TrapCategoryScores } from "@/types/unio";
 
 /* ------------------------------------------------------------------ */
 /* Filters                                                             */
