@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kinetic type hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#0B0B0B;text-decoration:none}a:hover{color:#2A2A2A}
+.row{display:flex;width:max-content;white-space:nowrap;animation:slide 22s linear infinite}
+.row>span{padding-right:40px}
+.back{animation-direction:reverse;animation-duration:28s}
+.badge{animation:spin 14s linear infinite}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.row,.badge,.up{animation:none}}</style>
+</helmet>
+<div style="min-height: 900px; overflow: hidden; background: #FF5A1F; color: #0B0B0B; font-family: 'Space Grotesk', sans-serif; display: flex; flex-direction: column; justify-content: space-between">
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 28px 4%; font-size: 18px; font-weight: 700"><strong style="font-size: 26px">OMNIA</strong><div style="display: flex; gap: 32px"><a href="#">Models</a><a href="#">Docs</a><a href="#">Pricing</a></div></nav>
+<div style="position: relative; padding: 0 4%">
+<h1 style="margin: 0; font-size: clamp(90px, 17vw, 250px); line-height: 0.88; letter-spacing: -0.055em; text-transform: uppercase"><span style="display: block; overflow: hidden"><span class="up" style="display: block">One key.</span></span><span style="display: block; overflow: hidden"><span class="up" style="display: block; animation-delay: .15s">All AI.</span></span></h1>
+<svg class="badge" viewBox="0 0 200 200" style="position: absolute; right: 5%; bottom: 0; width: 19%; max-width: 250px" role="img" aria-label="Rotating badge: get your key"><circle cx="100" cy="100" r="98" fill="#0B0B0B"/><path id="ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" fill="none"/><text font-size="19" font-weight="700" fill="#FF5A1F" letter-spacing="2"><textPath href="#ring" textLength="458">GET YOUR KEY * GET YOUR KEY *</textPath></text><path d="M70 130L128 72M84 72H128V116" stroke="#F6F1E7" stroke-width="12" fill="none"/></svg>
+</div>
+<div style="padding: 0 4%; display: flex; flex-wrap: wrap; align-items: center; gap: 24px"><p style="margin: 0; font-size: 22px; font-weight: 500">Stop collecting API keys. Start building.</p><a href="#" style="background: #F6F1E7; padding: 18px 34px; font-weight: 700; border-radius: 999px">Get your key</a></div>
+<div aria-label="Claude, GPT, Gemini, Llama, Mistral, DeepSeek" style="font-size: 84px; font-weight: 700; line-height: 1.25; text-transform: uppercase">
+<div style="background: #0B0B0B; color: #F6F1E7; overflow: hidden"><div class="row" aria-hidden="true"><span>Claude / GPT / Gemini / Llama / Mistral / DeepSeek /</span><span>Claude / GPT / Gemini / Llama / Mistral / DeepSeek /</span></div></div>
+<div style="background: #F6F1E7; overflow: hidden"><div class="row back" aria-hidden="true"><span>One key / One bill / One endpoint / One key / One bill /</span><span>One key / One bill / One endpoint / One key / One bill /</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20800%22%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%230F1218%22/%3E%3Cpath%20d%3D%22M270%20250V440A130%20130%200%200%200%20530%20440V250%22%20fill%3D%22none%22%20stroke%3D%22%23F4F5F7%22%20stroke-width%3D%2296%22/%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22292%22%20r%3D%2248%22%20fill%3D%22%23C8952B%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unio</title>
+<meta name="claude:search" content="Website preview for Unio, one unified API key for up to 10 AI models. An animated landing page with a key and floating model cards, plus a second background page. Design preview only.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{text-decoration:none}a{color:#F4F5F7;text-decoration:none}a:hover{color:#FFFFFF}
+.hero{--bg:linear-gradient(180deg,#0B0D12 0%,#12151D 58%,#07080B 100%);--ink:#F4F5F7;--soft:#A6ADBB;--grid:rgba(160,178,214,.17);--spot:rgba(150,172,225,.24);--btn:#FFFFFF;--btnink:#0B0D12;--edge:rgba(0,0,0,.45)}
+.hero[data-theme="Light grid"]{--bg:linear-gradient(180deg,#FBFBFC 0%,#EEF0F4 58%,#E3E6EC 100%);--ink:#0F1115;--soft:#4C5362;--grid:rgba(30,45,80,.13);--spot:rgba(255,255,255,.9);--btn:#0F1115;--btnink:#FFFFFF;--edge:rgba(227,230,236,.6)}
+.hero nav a{color:var(--ink)}
+.spot{position:absolute;left:50%;top:18%;width:1100px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--spot),transparent);animation:breathe 7s ease-in-out infinite alternate}
+.floor{position:absolute;left:-50%;width:200%;top:62%;height:38%;overflow:hidden;perspective:420px;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.plane{position:absolute;left:0;right:0;bottom:0;height:260%;transform-origin:50% 100%;transform:rotateX(62deg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;animation:glide 4s linear infinite}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 45%,transparent 55%,var(--edge))}
+@keyframes breathe{from{opacity:.7}to{opacity:1}}
+@keyframes glide{to{background-position:0 72px,0 0}}
+@media (prefers-reduced-motion:reduce){.word,.spot,.plane{animation:none}}
+.side{position:absolute;width:150px;margin-left:-20px}
+.mini{width:150px;height:186px;box-sizing:border-box;border-radius:18px;padding:18px;font-weight:700;font-size:22px;opacity:.28;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:float 8s ease-in-out infinite alternate}
+.hero[data-theme="Light grid"] .mini{opacity:.45;box-shadow:0 20px 40px rgba(20,30,60,.18)}
+@keyframes float{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+@media (max-width:900px){.side{zoom:.6}}
+@media (prefers-reduced-motion:reduce){.mini{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero" data-theme="Studio" style="position: relative; min-height: 100vh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: Inter, sans-serif">
+<nav style="position: relative; z-index: 2; display: flex; padding: 30px 6%"><a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #F4F5F7"><svg aria-hidden="true" width="30" height="30" viewBox="212 243 376 376"><path d="M270 250V440A130 130 0 0 0 530 440V250" fill="none" stroke="#F4F5F7" stroke-width="96"/><circle cx="400" cy="292" r="48" fill="#C8952B"/></svg>Unio</a></nav>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+<div class="spot"></div>
+<div class="floor"><div class="plane"></div></div>
+<div class="vignette"></div>
+<div class="side" style="left: 7%; top: 20%; rotate: -12deg"><div class="mini" style="background: #FF7A4D; color: #240B02; animation-delay: -0.0s">Claude</div></div>
+<div class="side" style="left: 84%; top: 16%; rotate: 10deg"><div class="mini" style="background: #111116; color: #FFFFFF; animation-delay: -1.3s">GPT</div></div>
+<div class="side" style="left: 16%; top: 62%; rotate: 8deg"><div class="mini" style="background: #BFE8C9; color: #07250F; animation-delay: -2.6s">Gemini</div></div>
+<div class="side" style="left: 78%; top: 58%; rotate: -9deg"><div class="mini" style="background: #3B43E8; color: #FFFFFF; animation-delay: -3.9s">Llama</div></div>
+<div class="side" style="left: 3%; top: 82%; rotate: 14deg"><div class="mini" style="background: #FFD84D; color: #2A2000; animation-delay: -5.2s">Mistral</div></div>
+<div class="side" style="left: 90%; top: 84%; rotate: -14deg"><div class="mini" style="background: #FFFFFF; color: #111116; animation-delay: -6.5s">DeepSeek</div></div>
+</div>
+</div>
+</body>
+</html>

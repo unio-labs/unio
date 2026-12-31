@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Particle morph hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#06122B}a{color:#DCE6FF;text-decoration:none}a:hover{color:#FFFFFF}</style>
+</helmet>
+<div style="min-height: 900px; background: #06122B; color: #FFFFFF; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 32px 6%"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px">Polykey</strong><div style="display: flex; gap: 32px; font-size: 15px"><a href="#">Models</a><a href="#">Docs</a><a href="#">Pricing</a></div></nav>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; padding: 0 6% 48px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 5.6vw, 82px); line-height: 1.02; letter-spacing: -0.03em">One key.<br>Any shape<br>of intelligence.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #B4C3E8; max-width: 420px">A single API key for the AI models you use.</p>
+<a href="#" style="background: #5CF2C0; color: #06122B; font-weight: 600; padding: 17px 32px; border-radius: 12px">Get your key</a>
+</div>
+<div style="flex: 1 1 560px; height: 640px; position: relative"><canvas ref="{{ setCanvas }}" role="img" aria-label="Particles forming a key, then AI model names" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+setCanvas = (el) => { if (el && el !== this.cv) { this.cv = el; this.start(); } };
+componentWillUnmount() { cancelAnimationFrame(this.raf); }
+start() {
+const cv = this.cv, ctx = cv.getContext('2d'), N = 3200, W = 600, H = 600;
+const sample = (draw) => {
+const o = document.createElement('canvas'); o.width = W; o.height = H;
+const c = o.getContext('2d'); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; draw(c);
+const d = c.getImageData(0, 0, W, H).data, pts = [];
+for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+return Array.from({ length: N }, (_, i) => pts[(i * 7919) % pts.length] || [W / 2, H / 2]);
+};
+const key = (c) => { c.lineWidth = 46; c.beginPath(); c.arc(180, 300, 90, 0, 7); c.stroke(); c.fillRect(270, 277, 260, 46); c.fillRect(420, 320, 40, 72); c.fillRect(490, 320, 40, 96); };
+const word = (t) => (c) => { c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 180; do { c.font = '700 ' + s + 'px sans-serif'; s -= 6; } while (c.measureText(t).width > 560); c.fillText(t, 300, 300); };
+const shapes = [sample(key), sample(word('Claude')), sample(key), sample(word('GPT')), sample(key), sample(word('Gemini')), sample(key), sample(word('Llama'))];
+const P = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, p: Math.random() * 6.28 }));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let mx = -999, my = -999;
+cv.onpointermove = (e) => { const b = cv.getBoundingClientRect(), s = Math.min(b.width, b.height) / W; mx = (e.clientX - b.left - (b.width - W * s) / 2) / s; my = (e.clientY - b.top - (b.height - H * s) / 2) / s; };
+cv.onpointerleave = () => { mx = my = -999; };
+const t0 = performance.now();
+const frame = (now) => {
+const t = (now - t0) / 1000, k = Math.min(window.devicePixelRatio || 1, 2);
+const w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k);
+if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+const s = Math.min(w, h) / W;
+ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+ctx.setTransform(s, 0, 0, s, (w - W * s) / 2, (h - H * s) / 2);
+const target = shapes[still.matches ? 0 : Math.floor(Math.max(0, t) / 3.4) % shapes.length];
+for (let i = 0; i < N; i++) {
+const q = P[i], g = target[i];
+if (still.matches) { q.x = g[0]; q.y = g[1]; } else {
+q.vx += (g[0] + Math.sin(t * 2 + q.p) * 3 - q.x) * 0.012; q.vy += (g[1] + Math.cos(t * 2 + q.p) * 3 - q.y) * 0.012;
+const dx = q.x - mx, dy = q.y - my, d = dx * dx + dy * dy;
+if (d < 5000) { q.vx += dx * 0.02; q.vy += dy * 0.02; }
+q.vx *= 0.86; q.vy *= 0.86; q.x += q.vx; q.y += q.vy; }
+ctx.fillStyle = i % 3 === 0 ? '#5CF2C0' : i % 3 === 1 ? '#7AA8FF' : '#FFFFFF';
+ctx.fillRect(q.x, q.y, 2.4, 2.4);
+}
+this.raf = requestAnimationFrame(frame);
+};
+this.raf = requestAnimationFrame(frame);
+}
+renderVals() { return { setCanvas: this.setCanvas }; }
+}
+</script>
+</body>
+</html>

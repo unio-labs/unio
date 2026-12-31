@@ -1,0 +1,224 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T03:15:00Z"
+ },
+ "title": "Tech landing page visual concepts",
+ "launch": {
+  "view": "canvas",
+  "page": "pick"
+ },
+ "pages": [
+  {
+   "id": "logo",
+   "name": "Logo"
+  },
+  {
+   "id": "pick",
+   "name": "Pick one"
+  },
+  {
+   "id": "saved",
+   "name": "Saved versions"
+  },
+  {
+   "id": "keys",
+   "name": "One key, every model"
+  },
+  {
+   "id": "motion",
+   "name": "Premium motion"
+  },
+  {
+   "id": "flat",
+   "name": "Earlier flat ideas"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "1 · Connected network",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Layers.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "2 · Isometric layers",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Dashboard.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 1280,
+   "h": 800,
+   "title": "3 · Floating product UI",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Chip.dc.html": {
+   "x": 1360,
+   "y": 920,
+   "w": 1280,
+   "h": 800,
+   "title": "4 · Glowing chip",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Photo.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1280,
+   "h": 800,
+   "title": "5 · People and photo",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Code.dc.html": {
+   "x": 1360,
+   "y": 1840,
+   "w": 1280,
+   "h": 800,
+   "title": "6 · Code to launch",
+   "expand": "fill",
+   "page": "flat"
+  },
+  "Liquid.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Liquid chrome",
+   "expand": "fill",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "Silk.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Light silk",
+   "expand": "fill",
+   "page": "motion",
+   "is_interactive": true
+  },
+  "Keys.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "One key, every model",
+   "expand": "fill",
+   "page": "keys",
+   "is_interactive": true
+  },
+  "Particles.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "A · Particle morph (Polykey)",
+   "expand": "fill",
+   "page": "pick",
+   "is_interactive": true
+  },
+  "Kinetic.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "B · Kinetic type (Omnia)",
+   "expand": "fill",
+   "page": "pick",
+   "is_interactive": true
+  },
+  "Orbit.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "C · Page 1 · One API key",
+   "expand": "fill",
+   "page": "pick",
+   "is_interactive": true
+  },
+  "Router.dc.html": {
+   "x": 1520,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "D · Live routing (Relay)",
+   "expand": "fill",
+   "page": "pick",
+   "is_interactive": true
+  },
+  "OrbitSaved.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Saved · 3D cards, plain background",
+   "expand": "fill",
+   "page": "saved",
+   "is_interactive": true
+  },
+  "GetKey.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1440,
+   "h": 900,
+   "title": "C · Page 2 · Background only",
+   "expand": "fill",
+   "page": "pick",
+   "is_interactive": true
+  },
+  "OrbitV2.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Saved · 6 models with confetti",
+   "expand": "fill",
+   "page": "saved",
+   "is_interactive": true
+  },
+  "Logos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Unio · 5 logo ideas",
+   "expand": "fill",
+   "page": "logo"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Layers.dc.html",
+  "Dashboard.dc.html",
+  "Chip.dc.html",
+  "Photo.dc.html",
+  "Code.dc.html",
+  "Liquid.dc.html",
+  "Silk.dc.html",
+  "Keys.dc.html",
+  "Particles.dc.html",
+  "Kinetic.dc.html",
+  "Orbit.dc.html",
+  "Router.dc.html",
+  "OrbitSaved.dc.html",
+  "GetKey.dc.html",
+  "OrbitV2.dc.html",
+  "Logos.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

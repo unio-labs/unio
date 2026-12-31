@@ -1,0 +1,152 @@
+/* ===== Landing page ===== */
+
+/* The first screen: nav, headline and the animated key fill the window */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
+  overflow: hidden;
+}
+.hero__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 6% 0;
+  text-align: center;
+}
+.hero__title { margin: 0; font-size: clamp(40px, 5.4vw, 78px); font-weight: 700; letter-spacing: -.05em; line-height: 1.04; }
+.hero__title > span { display: inline-block; } /* a sentence each, so narrow screens break between them */
+.hero__word { display: inline-block; animation: pop .8s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes pop { from { transform: translateY(40px) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.hero__text { margin: 0; color: var(--muted); font-size: 19px; line-height: 1.4; }
+.btn-primary.hero__cta { padding: 17px 34px; }
+
+/* The key and its ring of model cards. KeyStage.tsx moves everything. */
+.stage { position: relative; flex: 1; min-height: 540px; pointer-events: none; }
+.stage__world { position: absolute; left: 50%; top: 52%; width: 0; height: 0; opacity: 0; } /* shown once it is placed */
+.stage__world.is-ready { opacity: 1; }
+.stage__shadow { position: absolute; left: -360px; top: 110px; width: 720px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .34), transparent); }
+.stage__wave {
+  position: absolute;
+  left: -100px;
+  top: -100px;
+  width: 200px;
+  height: 200px;
+  border: 1.5px solid var(--ice);
+  border-radius: 50%;
+  box-shadow: 0 0 30px var(--ice-glow), inset 0 0 30px rgba(140, 165, 255, .35);
+  opacity: 0;
+}
+.stage__beams { position: absolute; left: 0; top: 0; z-index: 1; }
+.stage__beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(190, 208, 255, .95), rgba(125, 155, 255, .25));
+  box-shadow: 0 0 10px rgba(125, 155, 255, .8);
+  opacity: 0;
+}
+.stage__beam i { position: absolute; top: -2.5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 12px 3px rgba(150, 180, 255, .9); }
+.stage__card {
+  position: absolute;
+  left: -75px;
+  top: -95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 150px;
+  height: 190px;
+  padding: 18px;
+  border-radius: var(--radius);
+  outline: 1px solid var(--outline);
+  box-shadow: 0 28px 50px rgba(0, 0, 0, .34);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  will-change: transform;
+}
+.stage__card span { font-size: 12px; font-weight: 600; }
+.stage__key { position: absolute; left: -65px; top: -130px; z-index: 500; width: 130px; height: 260px; }
+.stage__key svg { width: 100%; height: 100%; overflow: visible; }
+
+@media (max-width: 700px) {
+  .hero__text { font-size: 17px; }
+  .stage { min-height: 340px; }
+}
+
+/* ===== Under the first screen: feature cards and the contract address ===== */
+.hm { display: flex; flex-direction: column; gap: 32px; max-width: 1240px; margin: 0 auto; padding-top: 40px; scroll-margin-top: 16px; }
+.hm-features__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-features__list li { display: flex; min-width: 0; }
+.hm-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .25s, box-shadow .25s, transform .25s var(--ease);
+}
+.hm-card:is(a):hover, .hm-card:is(a):focus-visible { border-color: var(--ice-line); box-shadow: var(--shadow), var(--glow-ice); transform: translateY(-3px); }
+.hm-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background: var(--gold-wash);
+  box-shadow: var(--glow-gold);
+  color: var(--gold-light);
+}
+.hm-card__title { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.hm-card__body { flex: 1; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.hm-card__cta { margin-top: 18px; color: var(--gold); font-size: 13px; font-weight: 600; }
+.hm-card__arrow { display: inline-block; transition: transform .25s var(--ease); }
+.hm-card:hover .hm-card__arrow, .hm-card:focus-visible .hm-card__arrow { transform: translateX(3px); }
+
+/* Phase 2 and 3: quiet, and not links */
+.hm-card--soon .hm-card__title { color: var(--muted); }
+.hm-card__badge {
+  align-self: flex-start;
+  margin-bottom: 18px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .hm { padding-top: 24px; }
+  .hm-features__list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hm-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+  .hm-card__icon { grid-row: 1 / span 3; margin-bottom: 0; }
+  .hm-card__body { margin-top: 4px; }
+  .hm-card__cta { margin-top: 10px; }
+  .hm-card--soon { grid-template-columns: minmax(0, 1fr) auto; }
+  .hm-card--soon .hm-card__badge { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .hm-card--soon .hm-card__title, .hm-card--soon .hm-card__body { grid-column: 1; }
+}

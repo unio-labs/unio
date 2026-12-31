@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floating product UI hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#23302B;text-decoration:none}a:hover{color:#000000}</style>
+</helmet>
+<div style="min-height: 800px; background: #FFFFFF; color: #10201A; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 64px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yourbrand</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px"><a href="#">Product</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Contact</a></div>
+</nav>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 16px 32px 32px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 54px; line-height: 1.1">See your whole business at a glance.</h1>
+<p style="margin: 0; font-size: 18px; color: #4A5A53">Live dashboards your whole team can read.</p>
+<a href="#" style="background: {{accent}}; color: #FFFFFF; font-weight: 600; padding: 14px 28px; border-radius: 10px">Start free trial</a>
+</div>
+<div style="flex: 1; background: #E3F4EC; margin: 0 40px; border-radius: 28px 28px 0 0; padding: 36px 36px 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: center">
+<div style="flex: 0 1 220px; background: #FFFFFF; border-radius: 16px; padding: 22px; margin-top: 48px; box-shadow: 0 18px 40px rgba(16,64,44,0.14); display: flex; flex-direction: column; gap: 14px; align-items: center">
+<strong>Goal progress</strong>
+<svg viewBox="0 0 120 120" style="width: 130px" role="img" aria-label="Sample progress ring"><circle cx="60" cy="60" r="46" fill="none" stroke="#E6ECE9" stroke-width="14"/><circle cx="60" cy="60" r="46" fill="none" stroke="{{accent}}" stroke-width="14" stroke-dasharray="210 290" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg>
+</div>
+<div style="flex: 1 1 460px; max-width: 640px; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 24px; box-shadow: 0 24px 60px rgba(16,64,44,0.18); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between"><strong>Revenue</strong><span style="font-size: 13px; color: #4A5A53">Sample data</span></div>
+<svg viewBox="0 0 560 220" style="width: 100%" role="img" aria-label="Sample rising area chart"><path d="M0 60H560M0 120H560M0 180H560" stroke="#E6ECE9"/><path d="M0 190L80 160L160 172L240 120L320 135L400 80L480 90L560 30V220H0Z" fill="{{accent}}" opacity="0.14"/><path d="M0 190L80 160L160 172L240 120L320 135L400 80L480 90L560 30" fill="none" stroke="{{accent}}" stroke-width="4" stroke-linejoin="round"/></svg>
+</div>
+<div style="flex: 0 1 220px; background: #10201A; color: #FFFFFF; border-radius: 16px; padding: 22px; margin-top: 88px; box-shadow: 0 18px 40px rgba(16,64,44,0.22); display: flex; flex-direction: column; gap: 10px">
+<strong>New alert</strong>
+<span style="font-size: 14px; line-height: 1.5; color: #C9E8DA">Sales in your top region are trending up.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B7A53"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#0B7A53' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connected network hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#C7D2FE;text-decoration:none}a:hover{color:#FFFFFF}</style>
+</helmet>
+<div style="min-height: 800px; background: #0B1020; color: #F5F7FF; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 64px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yourbrand</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px"><a href="#">Product</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Contact</a></div>
+</nav>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: 24px 64px 56px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05">Everything you run, connected.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #B8C0DC">One platform that links your tools, teams and data in real time.</p>
+<a href="#" style="background: {{accent}}; color: #0B1020; font-weight: 600; padding: 16px 28px; border-radius: 999px">Get started</a>
+</div>
+<div style="flex: 1 1 500px">
+<svg viewBox="0 0 600 560" style="width: 100%; display: block" role="img" aria-label="A globe wrapped in orbits with connected nodes">
+<circle cx="300" cy="280" r="170" fill="#141B36" stroke="#33406F" stroke-width="1.5"/>
+<g fill="none" stroke="#33406F" stroke-width="1.2"><ellipse cx="300" cy="280" rx="70" ry="170"/><ellipse cx="300" cy="280" rx="130" ry="170"/><ellipse cx="300" cy="280" rx="170" ry="60"/><ellipse cx="300" cy="280" rx="170" ry="125"/><path d="M130 280H470M300 110V450"/></g>
+<g fill="none" stroke="{{accent}}" stroke-width="2" opacity="0.75"><ellipse cx="300" cy="280" rx="260" ry="100" transform="rotate(-20 300 280)"/><ellipse cx="300" cy="280" rx="260" ry="100" transform="rotate(35 300 280)" stroke-dasharray="3 9"/></g>
+<path d="M190 210Q300 90 420 230M190 210Q230 370 360 380M420 230Q450 340 360 380" fill="none" stroke="#FF9F6B" stroke-width="2.5"/>
+<g fill="#FF9F6B"><circle cx="190" cy="210" r="9"/><circle cx="420" cy="230" r="9"/><circle cx="360" cy="380" r="9"/></g>
+<g fill="{{accent}}"><circle cx="56" cy="369" r="14"/><circle cx="544" cy="191" r="10"/><circle cx="513" cy="429" r="12"/><circle cx="120" cy="120" r="5"/></g>
+<g fill="#FFFFFF" opacity="0.5"><circle cx="70" cy="70" r="2"/><circle cx="520" cy="60" r="2.5"/><circle cx="560" cy="320" r="2"/><circle cx="90" cy="490" r="2.5"/><circle cx="340" cy="520" r="2"/></g>
+</svg>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7DE2FF"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#7DE2FF' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People and photo hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#2D2A26;text-decoration:none}a:hover{color:#000000}</style>
+</helmet>
+<div style="min-height: 800px; background: #FFF4E8; color: #221A14; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 64px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yourbrand</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px"><a href="#">Product</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Contact</a></div>
+</nav>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 24px 64px 56px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05">Technology that works for people.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #5E4F43">Simple tools and real support for growing teams.</p>
+<a href="#" style="background: {{accent}}; color: #FFFFFF; font-weight: 600; padding: 16px 28px; border-radius: 999px">Talk to us</a>
+</div>
+<div style="flex: 1 1 500px; position: relative; padding: 24px">
+<div data-picture-slot style="width: 100%; height: 540px; border-radius: 260px 260px 24px 24px; background: #F4D3B5; color: #5A3A22; display: flex; align-items: center; justify-content: center; font-weight: 600">Drop your team photo</div>
+<div style="position: absolute; left: 0; top: 260px; background: #FFFFFF; border-radius: 14px; padding: 14px 18px; box-shadow: 0 14px 34px rgba(90,58,34,0.18); display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 6px; background: #1F9D64"></span>Project shipped</div>
+<div style="position: absolute; right: 0; bottom: 60px; background: #221A14; color: #FFFFFF; border-radius: 14px; padding: 14px 18px; box-shadow: 0 14px 34px rgba(90,58,34,0.25); font-size: 14px; font-weight: 600">Support is online</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B8441B"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#B8441B' }; }
+}
+</script>
+</body>
+</html>

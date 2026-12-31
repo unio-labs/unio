@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isometric layers hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#2B2F4A;text-decoration:none}a:hover{color:#000000}</style>
+</helmet>
+<div style="min-height: 800px; background: #EEF0FB; color: #15183A; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 64px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yourbrand</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px"><a href="#">Product</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Contact</a></div>
+</nav>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: 24px 64px 56px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05">Build on solid layers.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #474C72">Cloud, data and apps stacked neatly, so your team can ship without the mess.</p>
+<a href="#" style="background: {{accent}}; color: #FFFFFF; font-weight: 600; padding: 16px 28px; border-radius: 8px">Explore the platform</a>
+</div>
+<div style="flex: 1 1 500px">
+<svg viewBox="0 0 600 580" style="width: 100%; display: block" role="img" aria-label="Three stacked isometric platforms labelled apps, data and cloud">
+<g><path d="M110 400L300 505L300 550L110 445Z" fill="#1E2255"/><path d="M300 505L490 400L490 445L300 550Z" fill="#2C317A"/><path d="M300 295L490 400L300 505L110 400Z" fill="#454CB0"/></g>
+<g><path d="M110 290L300 395L300 430L110 325Z" fill="#0F766E"/><path d="M300 395L490 290L490 325L300 430Z" fill="#14958A"/><path d="M300 185L490 290L300 395L110 290Z" fill="#5EEAD4"/>
+<g fill="#0F766E"><ellipse cx="230" cy="290" rx="34" ry="18"/><ellipse cx="370" cy="290" rx="34" ry="18"/><ellipse cx="300" cy="335" rx="34" ry="18"/></g></g>
+<g><path d="M110 150L300 255L300 285L110 180Z" fill="#C9CDF2"/><path d="M300 255L490 150L490 180L300 285Z" fill="#AEB4EA"/><path d="M300 45L490 150L300 255L110 150Z" fill="#FFFFFF"/>
+<path d="M230 140L300 101L370 140L300 179Z" fill="{{accent}}"/><path d="M230 140L300 179L300 205L230 166Z" fill="#3B2FA8"/><path d="M300 179L370 140L370 166L300 205Z" fill="#4A3CCB"/></g>
+<g stroke="#15183A" stroke-width="1.5" stroke-dasharray="4 5" fill="none"><path d="M110 180V290M490 180V290M110 325V400M490 325V400"/></g>
+<g font-family="Inter, sans-serif" font-size="17" font-weight="600" fill="#15183A"><text x="500" y="145">Apps</text><text x="500" y="285">Data</text><text x="500" y="395">Cloud</text></g>
+</svg>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B4BE0"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#5B4BE0' }; }
+}
+</script>
+</body>
+</html>

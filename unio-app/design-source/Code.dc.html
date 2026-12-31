@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code to launch hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#FFFFFF;text-decoration:none}a:hover{color:#FFE66D}</style>
+</helmet>
+<div style="min-height: 800px; background: {{accent}}; color: #FFFFFF; font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px 64px">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">Yourbrand</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 15px"><a href="#">Docs</a><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></div>
+</nav>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: 24px 64px 56px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05">From code to launch in one step.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #E6E8FF">Deploy your app with a single command.</p>
+<a href="#" style="background: #FFE66D; color: #17123F; font-weight: 600; padding: 16px 28px; border-radius: 8px">Read the docs</a>
+</div>
+<div style="flex: 1 1 500px; position: relative; padding: 90px 0 24px">
+<svg viewBox="0 0 160 200" style="position: absolute; right: 16px; top: 0; width: 140px" role="img" aria-label="A rocket lifting off"><path d="M80 8C112 34 122 82 108 132H52C38 82 48 34 80 8Z" fill="#FFFFFF"/><circle cx="80" cy="70" r="17" fill="#17123F"/><path d="M52 96L24 142L56 132ZM108 96L136 142L104 132Z" fill="#FF7A59"/><path d="M62 138H98L80 194Z" fill="#FFE66D"/></svg>
+<div style="background: #17123F; border-radius: 18px; box-shadow: 0 30px 60px rgba(10,6,50,0.4); padding: 24px 28px 32px; font-family: 'JetBrains Mono', monospace; font-size: 16px; line-height: 2.1">
+<div style="display: flex; gap: 8px; padding-bottom: 14px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #FF7A59"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #FFE66D"></span><span style="width: 12px; height: 12px; border-radius: 6px; background: #5EEAD4"></span></div>
+<div>$ yourbrand deploy</div>
+<div style="color: #B9B6E8">Building your app...</div>
+<div style="color: #B9B6E8">Running checks...</div>
+<div style="color: #5EEAD4">Done. Your app is live.</div>
+<div style="color: #FFE66D">https://your-app.example</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4332D9"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return { accent: this.props.accent ?? '#4332D9' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* ===== Shared by every page: gutters, nav, headings ===== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+input, select, textarea { font: inherit; }
+
+/* Side gutters on every page: 16px on phones, 24px from 640px, then 4vw.
+   Never less than the phone's own safe area (notch in landscape). */
+.nav, .content {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.content { overflow-x: clip; } /* nothing wide can slide the page sideways */
+@media (min-width: 640px) {
+  .nav, .content {
+    padding-left: max(clamp(24px, 4vw, 56px), env(safe-area-inset-left));
+    padding-right: max(clamp(24px, 4vw, 56px), env(safe-area-inset-right));
+  }
+}
+@media (max-width: 639px) {
+  /* iOS zooms in on fields under 16px and stays zoomed, cutting off the left edge */
+  .page :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { font-size: 16px; }
+}
+
+/* ===== nav ===== */
+:root { --nav-height: 72px; }
+.screen:has(.nav--landing) { --nav-height: 96px; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--nav-height);
+}
+.nav__links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); margin-left: auto; }
+.nav__links a { position: relative; color: var(--muted); font-size: 15px; text-decoration: none; transition: color .2s; }
+.nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--text); }
+.nav__links a:focus-visible { border-radius: 4px; outline-offset: 5px; color: var(--text); }
+.nav__links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+.nav__wallet { flex: none; }
+
+/* Inner pages scroll under it */
+.nav--solid {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+}
+/* The landing page's scrolls away */
+.nav--landing { position: relative; }
+.nav--landing .nav__links a { color: var(--text); }
+.nav--landing .nav__links a:hover { color: var(--gold-light); }
+@media (min-width: 861px) {
+  .nav--landing { padding-left: 6%; padding-right: 6%; }
+}
+
+.nav__toggle { display: none; }
+@media (max-width: 860px) {
+  :root, .screen:has(.nav--landing) { --nav-height: 64px; }
+  .nav { gap: 10px; }
+  .nav__wallet { order: 1; margin-left: auto; }
+  .nav__toggle {
+    order: 2;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+  }
+  .nav__toggle:hover { background: var(--glass-hover); }
+  .nav__links { display: none; }
+  .nav__links.is-open {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 16px;
+    right: 16px;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--glass-solid);
+    box-shadow: var(--shadow-high);
+    animation: rise .2s var(--ease);
+  }
+  .nav__links.is-open a { padding: 13px 14px; border-radius: 12px; font-size: 16px; }
+  .nav__links.is-open a:hover { background: var(--glass-hover); }
+  .nav__links.is-open a[aria-current="page"] { background: var(--gold-wash); color: var(--gold-light); }
+  .nav__links.is-open a[aria-current="page"]::after { display: none; }
+  .nav__links.is-open .nav-soon { justify-self: start; min-height: 40px; margin: 6px 0 6px 10px; }
+}
+
+/* "Coming Soon" nav item and its teaser dialog (dialog frame: wallet.css) */
+.nav-soon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--gold-light);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: box-shadow .2s, border-color .2s;
+}
+.nav-soon:hover { border-color: var(--gold); box-shadow: var(--glow-gold); }
+.nav-soon__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: soonPulse 2.4s ease-out infinite; }
+@keyframes soonPulse {
+  0% { box-shadow: 0 0 0 0 var(--gold-glow); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+.soon { width: min(400px, calc(100vw - 32px)); }
+.soon__panel { position: relative; padding: 44px 28px 40px; text-align: center; }
+.soon__close { position: absolute; top: 14px; right: 14px; }
+.soon__orb {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 22px 6px var(--gold-glow), 0 0 70px 26px var(--ice-wash);
+}
+.soon__title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.soon__text { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+/* ===== page frame and headings ===== */
+.page { max-width: 1240px; margin: 0 auto; padding-top: clamp(24px, 5vh, 52px); }
+.page__eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.page__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.page__lede { max-width: 680px; margin: 14px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+
+.status-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.link-quiet { color: var(--gold); font-size: 14px; text-decoration: none; transition: color .2s; }
+.link-quiet:hover { color: var(--gold-light); }
+
+/* placeholder pages */
+.placeholder { max-width: 680px; padding: clamp(24px, 8vh, 80px) 0; }
+.placeholder__status { display: flex; align-items: center; gap: 10px; margin: 28px 0 16px; color: var(--muted); font-size: 14px; }

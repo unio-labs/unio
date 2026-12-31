@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liquid chrome hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#030305}a{color:#E9E9EF;text-decoration:none}a:hover{color:#FFFFFF}</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 900px; background: #030305; color: #F6F6F8; font-family: Manrope, Inter, sans-serif; display: flex; flex-direction: column">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3,3,5,0.82) 0%, rgba(3,3,5,0.45) 40%, rgba(3,3,5,0) 65%)"></div>
+<nav style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 32px 6%">
+<strong style="font-size: 18px; font-weight: 600; letter-spacing: 0.32em">YOURBRAND</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; font-size: 14px"><a href="#">Platform</a><a href="#">Research</a><a href="#">Company</a></div>
+<a href="#" style="border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 13px 24px; font-size: 14px">Contact sales</a>
+</nav>
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 32px; padding: 48px 6% 80px">
+<h1 style="margin: 0; max-width: 760px; font-size: clamp(48px, 7vw, 104px); font-weight: 300; line-height: 1; letter-spacing: -0.04em">Intelligence,<br>given form.</h1>
+<p style="margin: 0; max-width: 430px; font-size: 18px; line-height: 1.7; color: #C4C4CE">Infrastructure for companies building what comes next.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#" style="background: #FFFFFF; color: #050507; border-radius: 999px; padding: 18px 34px; font-weight: 600">Request a demo</a>
+<a href="#" style="border-radius: 999px; padding: 18px 26px">Explore the platform</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.2,"max":2.5,"step":0.1},"colour":{"editor":"range","default":0.6,"min":0,"max":1,"step":0.05},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+setCanvas = (el) => { if (el && el !== this.cv) { this.cv = el; this.start(); } };
+componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.off) this.off(); }
+start() {
+const cv = this.cv;
+const gl = cv.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+if (!gl) { cv.style.background = 'radial-gradient(circle at 68% 45%, #8a8fb8 0%, #2a2440 18%, #030305 45%)'; return; }
+const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const fs = `precision highp float;
+uniform vec2 R,M;uniform float T,C;
+mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+float map(vec3 p){
+ p.xz*=rot(T*.18+M.x*.7);p.yz*=rot(M.y*.5);
+ vec3 q=p+.35*sin(p.yzx*1.7+T*.55);
+ float d=length(p)-1.12;
+ d+=.24*sin(2.1*q.x+T*.7)*sin(2.3*q.y+T*.5)*sin(1.9*q.z+T*.6);
+ d+=.07*sin(3.4*q.y+2.*q.x+T*.9);
+ return d;
+}
+vec3 env(vec3 r){
+ vec3 c=vec3(.012,.012,.02)+vec3(.05,.05,.08)*smoothstep(-.2,1.,r.y);
+ c+=vec3(1.,.97,.93)*smoothstep(.82,.98,dot(r,normalize(vec3(-.5,.75,.45))))*1.5;
+ c+=vec3(.35,.45,1.)*pow(max(dot(r,normalize(vec3(.95,-.1,.2))),0.),9.)*1.2;
+ c+=vec3(1.,.38,.2)*pow(max(dot(r,normalize(vec3(-.7,-.65,.1))),0.),10.)*.9;
+ c+=vec3(.9)*smoothstep(.09,0.,abs(r.y-.12))*smoothstep(-.4,.9,r.z)*.55;
+ c+=vec3(.5,.55,.7)*smoothstep(.05,0.,abs(r.y+.38))*.5;
+ return c;
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+ float wide=step(1.05,R.x/R.y);
+ uv-=vec2(.34*R.x/R.y*.5*wide+.08*wide,mix(.2,.04,wide));
+ uv*=mix(1.35,1.,wide);
+ vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv,-1.35));
+ float t=1.8,near=9.;bool hit=false;
+ for(int i=0;i<90;i++){
+  float d=map(ro+rd*t);near=min(near,d);
+  if(d<.0015){hit=true;break;}
+  t+=d*.6;if(t>6.5)break;
+ }
+ vec3 col=vec3(.012,.012,.02)+vec3(.16,.14,.32)*exp(-max(near,0.)*3.6)*.5;
+ if(hit){
+  vec3 p=ro+rd*t;vec2 e=vec2(.002,0.);
+  vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
+  vec3 r=reflect(rd,n);
+  float f=pow(1.-max(dot(n,-rd),0.),2.2);
+  vec3 film=.5+.5*cos(6.2831*(f*1.1+n.y*.25+T*.03+vec3(0.,.33,.67)));
+  col=env(r)*mix(vec3(1.),film*1.5,C*(.25+.75*f));
+  col+=film*f*.3*C+vec3(.25,.27,.4)*f*.35;
+ }
+ col=col/(1.+col*.35);
+ col=pow(col,vec3(.85));
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/128.;
+ gl_FragColor=vec4(col,1.);
+}`;
+const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const a = gl.getAttribLocation(pr, 'a');
+gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+const u = (n) => gl.getUniformLocation(pr, n);
+const R = u('R'), M = u('M'), T = u('T'), C = u('C');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let mx = 0, my = 0, sx = 0, sy = 0, time = 4, last = performance.now();
+const move = (e) => { const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - 0.5; my = (e.clientY - b.top) / b.height - 0.5; };
+window.addEventListener('pointermove', move);
+this.off = () => window.removeEventListener('pointermove', move);
+const frame = (now) => {
+const dt = Math.min((now - last) / 1000, 0.05); last = now;
+if (!still.matches) { time += dt * (this.props.speed ?? 1); sx += (mx - sx) * 0.05; sy += (my - sy) * 0.05; }
+const k = Math.min(window.devicePixelRatio || 1, 1.5) * 0.8;
+const w = Math.max(1, Math.round(cv.clientWidth * k)), h = Math.max(1, Math.round(cv.clientHeight * k));
+if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+gl.uniform2f(R, w, h); gl.uniform2f(M, sx, sy); gl.uniform1f(T, time); gl.uniform1f(C, this.props.colour ?? 0.6);
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+this.raf = requestAnimationFrame(frame);
+};
+this.raf = requestAnimationFrame(frame);
+}
+renderVals() { return { setCanvas: this.setCanvas }; }
+}
+</script>
+</body>
+</html>

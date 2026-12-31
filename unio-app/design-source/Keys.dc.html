@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One key, every model</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#030305}a{color:#D4D4DE;text-decoration:none}a:hover{color:#FFFFFF}
+.chip{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;background:rgba(16,16,24,0.78);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:11px 20px;font-size:15px;color:#F6F6F8}
+.dot{width:8px;height:8px;border-radius:4px}
+@media (max-width:700px){.chip{font-size:11px;padding:7px 9px;gap:6px}}</style>
+</helmet>
+<div style="min-height: 1240px; background: #030305; color: #F6F6F8; font-family: Manrope, Inter, sans-serif">
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 30px 6%">
+<strong style="font-size: 18px; font-weight: 600; letter-spacing: 0.32em">YOURBRAND</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; font-size: 14px"><a href="#">Models</a><a href="#">Docs</a><a href="#">Pricing</a></div>
+<a href="#" style="border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 13px 24px; font-size: 14px">Sign in</a>
+</nav>
+<header style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding: 40px 6% 0">
+<h1 style="margin: 0; font-size: clamp(46px, 6.4vw, 92px); font-weight: 300; line-height: 1.02; letter-spacing: -0.045em">One key. Every model.</h1>
+<p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.7; color: #B9B9C6">Connect once, then switch between AI models without juggling separate keys and accounts.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<a href="#" style="background: #FFFFFF; color: #050507; border-radius: 999px; padding: 17px 34px; font-weight: 600">Get your key</a>
+<a href="#" style="border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 17px 30px">Read the docs</a>
+</div>
+</header>
+<div style="position: relative; height: 560px; margin-top: 24px">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div class="chip" style="left: 4%; top: 50%; font-family: 'JetBrains Mono', monospace">yb-live-••••</div>
+<div class="chip" style="left: 78%; top: 10%"><span class="dot" style="background: #FF8A5C"></span>Claude</div>
+<div class="chip" style="left: 78%; top: 26%"><span class="dot" style="background: #FFD166"></span>GPT</div>
+<div class="chip" style="left: 78%; top: 42%"><span class="dot" style="background: #6EF2A8"></span>Gemini</div>
+<div class="chip" style="left: 78%; top: 58%"><span class="dot" style="background: #4FE3FF"></span>Llama</div>
+<div class="chip" style="left: 78%; top: 74%"><span class="dot" style="background: #6F8CFF"></span>Mistral</div>
+<div class="chip" style="left: 78%; top: 90%"><span class="dot" style="background: #C58CFF"></span>DeepSeek</div>
+</div>
+<div style="display: flex; justify-content: center; padding: 32px 6% 72px">
+<div style="width: 100%; max-width: 680px; box-sizing: border-box; background: #0C0C12; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 26px 30px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; overflow-x: auto; white-space: nowrap">
+<div style="color: #9797A8">// Same key. Change one line to switch models.</div>
+<div>const ai = new Client({ apiKey: <span style="color: #8EE6B5">YOURBRAND_KEY</span> })</div>
+<div>ai.chat({ model: <span style="color: #FFB38F">"{{ model }}"</span>, messages })</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.2,"max":2.5,"step":0.1},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+state = { i: 0 };
+setCanvas = (el) => { if (el && el !== this.cv) { this.cv = el; this.start(); } };
+componentDidMount() {
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+this.timer = setInterval(() => { if (!still.matches) this.setState({ i: (this.state.i + 1) % 6 }); }, 2200);
+}
+componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.raf); }
+start() {
+const cv = this.cv;
+const gl = cv.getContext('webgl', { antialias: false });
+if (!gl) { cv.style.background = 'radial-gradient(circle at 42% 50%, #6d6fb0 0%, #1c1a33 10%, #030305 30%)'; return; }
+const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const fs = `precision highp float;
+uniform vec2 R;uniform float T;
+mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+vec3 tint(int i){
+ if(i==0)return vec3(1.,.54,.36);if(i==1)return vec3(1.,.82,.4);if(i==2)return vec3(.43,.95,.66);
+ if(i==3)return vec3(.31,.89,1.);if(i==4)return vec3(.44,.55,1.);return vec3(.77,.55,1.);
+}
+float map(vec3 p){
+ p.xz*=rot(T*.55);p.xy*=rot(.35+.2*sin(T*.4));
+ vec3 a=abs(p);
+ return (a.x+a.y*.82+a.z-1.15)*.57-.04;
+}
+vec3 env(vec3 r){
+ vec3 c=vec3(.03,.03,.06);
+ c+=vec3(1.)*pow(max(dot(r,normalize(vec3(-.6,.6,.5))),0.),14.)*1.6;
+ c+=vec3(.4,.5,1.)*pow(max(dot(r,normalize(vec3(.9,.1,.3))),0.),5.);
+ c+=vec3(1.,.45,.6)*pow(max(dot(r,normalize(vec3(-.3,-.9,.2))),0.),6.)*.8;
+ c+=vec3(.7,.75,1.)*smoothstep(.07,0.,abs(r.y-.15))*.8;
+ return c;
+}
+void main(){
+ vec2 p=gl_FragCoord.xy/R;float A=R.x/R.y;
+ vec2 c=vec2(.42,.5);
+ float S=.2*min(1.,A*.55);
+ vec2 q=(p-c)*vec2(A,1.);
+ vec3 col=vec3(.012,.012,.02);
+ float fade=smoothstep(0.,.05,p.y)*smoothstep(1.,.95,p.y);
+ // incoming key beam
+ if(p.x<c.x){
+  float d=abs(p.y-.5);
+  float along=smoothstep(.02,.16,p.x);
+  float pulse=pow(.5+.5*sin(p.x*26.-T*5.),10.);
+  col+=vec3(.9,.93,1.)*along*(.0016/(d+.0016)+exp(-d*30.)*.10)*(.55+pulse*1.3);
+ }else{
+  float u=clamp((p.x-c.x)/(.80-c.x),0.,1.);
+  float s=u*u*(3.-2.*u);
+  float ds=6.*u*(1.-u)/(.80-c.x);
+  float end=smoothstep(.86,.79,p.x);
+  for(int i=0;i<6;i++){
+   float fi=float(i);
+   float ty=.90-fi*.16;
+   float slope=(ty-.5)*ds/A;
+   float d=abs(p.y-mix(.5,ty,s))/sqrt(1.+slope*slope);
+   float pulse=pow(.5+.5*sin(p.x*24.-T*4.6+fi*2.1),12.);
+   col+=tint(i)*end*(.0010/(d+.0015)+exp(-d*48.)*.07)*(.45+pulse*1.6);
+  }
+ }
+ // glow and orbit rings
+ float r=length(q)/S;
+ col+=vec3(.3,.32,.75)*exp(-r*r*.9)*.55;
+ for(int k=0;k<2;k++){
+  float fk=float(k);
+  vec2 e=rot(fk*1.25-.55+.12*sin(T*.3))*q/S;
+  float rr=length(e*vec2(1.,3.2));
+  float ang=atan(e.y*3.2,e.x);
+  float sweep=.25+pow(.5+.5*sin(ang-T*(1.1+fk*.5)),6.);
+  col+=vec3(.55,.62,1.)*.0035/(abs(rr-1.75)+.012)*sweep*.5;
+ }
+ // glass crystal
+ if(r<1.25){
+  vec3 ro=vec3(q/S,3.),rd=vec3(0.,0.,-1.);
+  float t=1.4;bool hit=false;
+  for(int i=0;i<64;i++){
+   float d=map(ro+rd*t);
+   if(d<.002){hit=true;break;}
+   t+=d;if(t>4.8)break;
+  }
+  if(hit){
+   vec3 h=ro+rd*t;vec2 e=vec2(.004,0.);
+   vec3 n=normalize(vec3(map(h+e.xyy)-map(h-e.xyy),map(h+e.yxy)-map(h-e.yxy),map(h+e.yyx)-map(h-e.yyx)));
+   float f=pow(1.-max(n.z,0.),2.);
+   vec3 film=.5+.5*cos(6.2831*(f*.8+n.x*.25+n.y*.2+T*.05+vec3(.55,.68,.85)));
+   // march through to the far faces
+   vec3 rf=refract(rd,n,.75);vec3 o=h+rf*.02;float s2=0.;
+   for(int j=0;j<32;j++){float d=-map(o+rf*s2);if(d<.003)break;s2+=d;}
+   vec3 b=o+rf*s2;
+   vec3 bn=normalize(vec3(map(b+e.xyy)-map(b-e.xyy),map(b+e.yxy)-map(b-e.yxy),map(b+e.yyx)-map(b-e.yyx)));
+   // bright bevels where faces meet
+   vec2 w=vec2(.06,0.);
+   vec3 nw=normalize(vec3(map(h+w.xyy)-map(h-w.xyy),map(h+w.yxy)-map(h-w.yxy),map(h+w.yyx)-map(h-w.yyx)));
+   float edge=smoothstep(.001,.06,1.-dot(n,nw));
+   float bedge=pow(1.-abs(dot(bn,rf)),2.);
+   float core=exp(-dot(q,q)/(S*S)*7.);
+   vec3 glass=col*.35+vec3(.02,.025,.06);
+   glass+=env(reflect(rd,n))*(.18+.82*f)+env(reflect(rf,-bn))*.35;
+   glass+=film*(.05+.35*f+.25*bedge);
+   glass+=vec3(.75,.8,1.)*edge*.55+vec3(.85,.88,1.)*core*(1.1+.25*sin(T*2.));
+   col=glass;
+  }
+ }
+ col*=mix(.0,1.,fade)+(1.-fade)*.5;
+ col=1.-exp(-col*1.2);
+ col=max(col,vec3(.0118,.0118,.0196));
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
+ gl_FragColor=vec4(col,1.);
+}`;
+const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const a = gl.getAttribLocation(pr, 'a');
+gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+const R = gl.getUniformLocation(pr, 'R'), T = gl.getUniformLocation(pr, 'T');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let time = 3, last = performance.now();
+const frame = (now) => {
+const dt = Math.min((now - last) / 1000, 0.05); last = now;
+if (!still.matches) time += dt * (this.props.speed ?? 1);
+const k = Math.min(window.devicePixelRatio || 1, 1.5);
+const w = Math.max(1, Math.round(cv.clientWidth * k)), h = Math.max(1, Math.round(cv.clientHeight * k));
+if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+gl.uniform2f(R, w, h); gl.uniform1f(T, time);
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+this.raf = requestAnimationFrame(frame);
+};
+this.raf = requestAnimationFrame(frame);
+}
+renderVals() {
+const models = ['claude', 'gpt', 'gemini', 'llama', 'mistral', 'deepseek'];
+return { setCanvas: this.setCanvas, model: models[this.state.i] };
+}
+}
+</script>
+</body>
+</html>

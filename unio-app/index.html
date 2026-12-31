@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20800%22%3E%3Crect%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%230F1218%22/%3E%3Cpath%20d%3D%22M270%20250V440A130%20130%200%200%200%20530%20440V250%22%20fill%3D%22none%22%20stroke%3D%22%23F4F5F7%22%20stroke-width%3D%2296%22/%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22292%22%20r%3D%2248%22%20fill%3D%22%23C8952B%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unio: one API key, up to 10 models</title>
+<meta name="claude:search" content="Website preview for Unio, one unified API key for up to 10 AI models. An animated landing page with a key and floating model cards, plus a second background page. Design preview only.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#1B1B22;text-decoration:none}a:hover{color:#000000}
+.card{outline:1px solid rgba(255,255,255,.22);position:absolute;left:-75px;top:-95px;width:150px;height:190px;box-sizing:border-box;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:-.02em;box-shadow:0 28px 50px rgba(0,0,0,.34);will-change:transform}
+.beam{position:absolute;left:0;top:0;height:2px;transform-origin:0 50%;opacity:0;background:linear-gradient(90deg,rgba(190,208,255,.95),rgba(125,155,255,.25));box-shadow:0 0 10px rgba(125,155,255,.8)}
+.beam i{position:absolute;top:-2.5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 12px 3px rgba(150,180,255,.9)}
+.hero[data-theme="Light grid"] .beam{background:linear-gradient(90deg,#3550C8,rgba(53,80,200,.25))}
+.word{display:inline-block;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:translateY(40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.hero{--bg:linear-gradient(180deg,#0B0D12 0%,#12151D 58%,#07080B 100%);--ink:#F4F5F7;--soft:#A6ADBB;--grid:rgba(160,178,214,.17);--spot:rgba(150,172,225,.24);--btn:#FFFFFF;--btnink:#0B0D12;--edge:rgba(0,0,0,.45)}
+.hero[data-theme="Light grid"]{--bg:linear-gradient(180deg,#FBFBFC 0%,#EEF0F4 58%,#E3E6EC 100%);--ink:#0F1115;--soft:#4C5362;--grid:rgba(30,45,80,.13);--spot:rgba(255,255,255,.9);--btn:#0F1115;--btnink:#FFFFFF;--edge:rgba(227,230,236,.6)}
+.hero nav a{color:var(--ink)}
+.spot{position:absolute;left:50%;top:18%;width:1100px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--spot),transparent);animation:breathe 7s ease-in-out infinite alternate}
+.floor{position:absolute;left:-50%;width:200%;top:62%;height:38%;overflow:hidden;perspective:420px;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.plane{position:absolute;left:0;right:0;bottom:0;height:260%;transform-origin:50% 100%;transform:rotateX(62deg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;animation:glide 4s linear infinite}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 80% 75% at 50% 45%,transparent 55%,var(--edge))}
+@keyframes breathe{from{opacity:.7}to{opacity:1}}
+@keyframes glide{to{background-position:0 72px,0 0}}
+@media (prefers-reduced-motion:reduce){.word,.spot,.plane{animation:none}}</style>
+</head>
+<body>
+<div class="hero" data-theme="Studio" style="position: relative; min-height: 100vh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: Inter, sans-serif; display: flex; flex-direction: column">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+<div class="spot"></div>
+<div class="floor"><div class="plane"></div></div>
+<div class="vignette"></div>
+</div>
+<nav style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 30px 6%"><a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #F4F5F7"><svg aria-hidden="true" width="30" height="30" viewBox="212 243 376 376"><path d="M270 250V440A130 130 0 0 0 530 440V250" fill="none" stroke="#F4F5F7" stroke-width="96"/><circle cx="400" cy="292" r="48" fill="#C8952B"/></svg>Unio</a><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px"><a href="#">Models</a><a href="#">Docs</a><a href="#">Pricing</a></div></nav>
+<header style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 10px 6% 0">
+<h1 style="margin: 0; font-size: clamp(40px, 5.4vw, 78px); line-height: 1.04; letter-spacing: -0.05em"><span class="word" style="animation-delay: 0.00s">One</span> <span class="word" style="animation-delay: 0.08s">API</span> <span class="word" style="animation-delay: 0.16s">key.</span> <span class="word" style="animation-delay: 0.24s">Up</span> <span class="word" style="animation-delay: 0.32s">to</span> <span class="word" style="animation-delay: 0.40s">10</span> <span class="word" style="animation-delay: 0.48s">models.</span></h1>
+<p style="margin: 0; font-size: 19px; color: var(--soft)">Use different AI models through one unified API key.</p>
+<a href="next.html" style="background: var(--btn); color: var(--btnink); font-weight: 600; padding: 17px 34px; border-radius: 999px">Get your key</a>
+</header>
+<div id="stage" aria-hidden="true" style="position: relative; flex: 1; min-height: 540px">
+<div data-world style="position: absolute; left: 50%; top: 52%; width: 0; height: 0">
+<div data-shadow style="position: absolute; left: -360px; top: 110px; width: 720px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.34), rgba(0,0,0,0))"></div>
+<div data-wave style="position: absolute; left: -100px; top: -100px; width: 200px; height: 200px; box-sizing: border-box; border: 1.5px solid #AFC0FF; box-shadow: 0 0 30px rgba(140,165,255,.55), inset 0 0 30px rgba(140,165,255,.35); border-radius: 50%; opacity: 0"></div>
+<div data-beams style="position: absolute; left: 0; top: 0; z-index: 1"><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div><div class="beam" data-beam><i></i></div></div>
+<div data-card class="card" style="background: #FF7A4D; color: #240B02; z-index: 940; transform: translate(0px, 125px) scale(1.42)">Claude<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #111116; color: #FFFFFF; z-index: 855; transform: translate(339px, 93px) scale(1.31)">GPT<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #BFE8C9; color: #07250F; z-index: 635; transform: translate(460px, 30px) scale(1.10)">Gemini<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #3B43E8; color: #FFFFFF; z-index: 365; transform: translate(384px, -25px) scale(0.92)">Llama<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #FFD84D; color: #2A2000; z-index: 145; transform: translate(209px, -58px) scale(0.81)">Mistral<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #FFFFFF; color: #111116; z-index: 60; transform: translate(0px, -68px) scale(0.77)">DeepSeek<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #2B3140; color: #FFFFFF; z-index: 145; transform: translate(-209px, -58px) scale(0.81)">Grok<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #7C5CFF; color: #FFFFFF; z-index: 365; transform: translate(-384px, -25px) scale(0.92)">Qwen<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #FFB3CF; color: #3A0A1F; z-index: 635; transform: translate(-460px, 30px) scale(1.10)">Command<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-card class="card" style="background: #6FDBF5; color: #04222B; z-index: 855; transform: translate(-339px, 93px) scale(1.31)">Kimi<span style="font-size: 12px; font-weight: 600">Connected</span></div>
+<div data-key style="position: absolute; left: -65px; top: -130px; width: 130px; height: 260px; z-index: 500"><svg viewBox="0 0 120 240" style="width: 100%; height: 100%; overflow: visible"><circle cx="60" cy="56" r="38" fill="none" stroke="#C8952B" stroke-width="20"/><path d="M50 98H70V224L60 236L50 224Z" fill="#C8952B"/><path d="M70 160H100V180H70ZM70 196H92V216H70Z" fill="#A87A1C"/><path d="M36 40A30 30 0 0 1 60 26" stroke="#FFE7A8" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+</div>
+</div>
+</div>
+<script>
+class DCLogic { constructor() { this.props = { speed: 1 }; } }
+class Component extends DCLogic {
+setStage = (el) => { if (el && el !== this.el) { this.el = el; cancelAnimationFrame(this.raf); this.start(); } };
+componentWillUnmount() { cancelAnimationFrame(this.raf); }
+start() {
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const mix = (a, b, p) => a + (b - a) * p;
+const ease = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const back = (p) => 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+const bounce = (p) => { const n = 7.5625, d = 2.75; if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + 0.75; if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + 0.9375; return n * (p -= 2.625 / d) * p + 0.984375; };
+const INTRO = 2.4, LOOP = 12;
+let T = 0, last = performance.now();
+const frame = (now) => {
+const dt = Math.max(0, Math.min((now - last) / 1000, 0.05)); last = now;
+T += dt * (this.props.speed ?? 1);
+const t = still.matches ? INTRO : T;
+const q = (s) => this.el.querySelector(s);
+const world = q('[data-world]'), key = q('[data-key]'), wave = q('[data-wave]');
+const cards = this.el.querySelectorAll('[data-card]'), beams = this.el.querySelectorAll('[data-beam]');
+const spots = [];
+const fit = Math.min(0.88, this.el.clientWidth / 1180);
+world.style.transform = 'scale(' + fit + ')';
+const u = t < INTRO ? -1 : (t - INTRO) % LOOP;
+const spin = t * 0.55 + (u > 10 ? ease((u - 10) / 2) * Math.PI * 2 : 0);
+const line = u < 0 ? 0 : ease(clamp((u - 4) / 0.9));
+const dive = u < 0 ? 0 : ease(clamp((u - 7.5) / 0.8));
+const out = u < 8.8 ? 0 : clamp((u - 8.8) / 1.1);
+let thump = 0;
+cards.forEach((c, i) => {
+const a = i * Math.PI / 5 + spin;
+const ox = Math.sin(a) * 440, oz = Math.cos(a) * 440, oy = oz * 0.2;
+let x = ox, y = oy, z = oz, size = 1, rot = 0, flip = 0, sx = 1, sy = 1, op = 1;
+if (u < 0) {
+const p = clamp((t - 0.7 - i * 0.08) / 0.9), e = back(p);
+x = mix(ox * 3.2, ox, e); y = mix(-500, oy, e); rot = (1 - p) * (i % 2 ? 200 : -200); op = clamp(p * 3);
+} else if (u < 4) {
+const p = (u - 0.3 - i * 0.31) / 0.85;
+if (p > 0 && p < 1) { const h = Math.sin(p * Math.PI); y -= h * 190; flip = p * Math.PI * 2; rot = Math.sin(p * Math.PI * 2) * 12; size = 1 + h * 0.12; sx = 1 - h * 0.08; sy = 1 + h * 0.1; }
+else if (p >= 1 && p < 1.3) { const s = Math.sin((p - 1) / 0.3 * Math.PI); sx = 1 + s * 0.14; sy = 1 - s * 0.14; y += s * 18; thump = Math.max(thump, s); }
+} else {
+const col = (i % 5) - 2, row = Math.floor(i / 5), lx = col * 180, hop = u > 4.9 && u < 7.5 ? Math.pow(Math.max(0, Math.sin((u - 4.9) * 4.8 - (i % 5) * 0.65 - row * 0.9)), 2) : 0;
+x = mix(ox, lx, line); y = mix(oy, 30 + row * 185 - hop * 30, line); z = mix(oz, 0, line); rot = line * (col * 2 + hop * (i % 2 ? 6 : -6)); size = mix(1, 0.86, line) + hop * 0.04;
+x = mix(x, 0, dive); y = mix(y, -10, dive); rot += dive * 360; size = mix(size, 0.08, dive); op = 1 - clamp((dive - 0.75) * 4);
+if (u >= 8.8) { const e = back(out); x = ox * e; y = oy * e ; z = oz * e; size = mix(0.08, 1, e); rot = 0; op = clamp(out * 5); }
+}
+const k = 1500 / (1500 - z), f = Math.abs(Math.cos(flip));
+spots[i] = [x * k, y * k];
+c.style.transform = 'translate(' + (x * k) + 'px,' + (y * k) + 'px) rotate(' + rot + 'deg) scale(' + (k * size * sx * Math.max(0.06, f)) + ',' + (k * size * sy) + ')';
+c.style.zIndex = String(Math.round(z) + 500 + (flip ? 80 : 0));
+c.style.opacity = String(op);
+});
+const drop = bounce(clamp(t / 1.1));
+const charge = u > 7.9 && u < 8.8 ? clamp((u - 7.9) / 0.9) : 0;
+const pop = u >= 8.8 && u < 9.6 ? Math.sin((u - 8.8) / 0.8 * Math.PI) : 0;
+const ks = 1 + charge * 0.25 + pop * 0.22 + thump * 0.08;
+const kx = 0, ky = mix(-620, 0, drop) + (t < INTRO ? 0 : Math.sin(t * 2.4) * 14);
+const turn = u > 5 && u < 7.5 ? Math.cos((u - 5) / 2.5 * Math.PI * 4) : 1;
+key.style.transform = 'translate(' + kx + 'px,' + (ky - line * (1 - dive) * 180) + 'px) rotate(' + (Math.sin(t * 1.7) * 7 + 0) + 'deg) scale(' + (ks * turn) + ',' + ks + ')';
+const w = u >= 8.8 && u < 10 ? (u - 8.8) / 1.2 : (t > 1.05 && t < 2.05 ? t - 1.05 : -1);
+wave.style.opacity = String(w < 0 ? 0 : 1 - w);
+wave.style.transform = 'scale(' + (w < 0 ? 1 : 0.4 + w * 6) + ')';
+const glow = u >= 8.8 && u < 11.4 ? clamp((u - 8.8) / 0.25) * clamp((11.4 - u) / 0.8) : 0;
+const oy0 = ky - line * (1 - dive) * 180 - 60;
+beams.forEach((b, i) => {
+if (!glow) { b.style.opacity = '0'; return; }
+const dx = spots[i][0], dy = spots[i][1] - oy0;
+b.style.opacity = String(glow);
+b.style.width = Math.hypot(dx, dy) + 'px';
+b.style.transform = 'translate(0px,' + oy0 + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
+b.firstElementChild.style.left = (((u - 8.8) * 0.9 + i * 0.07) % 1) * 100 + '%';
+});
+this.raf = requestAnimationFrame(frame);
+};
+this.raf = requestAnimationFrame(frame);
+}
+renderVals() {
+const theme = this.props.theme === 'Light grid' ? 'Light grid' : 'Studio';
+return { setStage: this.setStage, theme };
+}
+}
+new Component().setStage(document.getElementById('stage'));
+</script>
+</body>
+</html>

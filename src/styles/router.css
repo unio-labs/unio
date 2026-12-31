@@ -1,0 +1,49 @@
+/* ===== Panels and tags shared by the Router and Integrations pages =====
+   Built on .lb-panel and the globals.css tokens. */
+
+.rt-panel { padding: 20px; }
+.rt-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+.rt-panel__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.rt-panel__hint { color: var(--muted); font-size: 12px; }
+
+.rt-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.rt-tag--warn { border-color: var(--danger-line); background: var(--danger-wash); color: var(--danger); }
+
+@keyframes rtIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 960px) {
+  .rt-panel { width: 100%; }
+}
+@media (max-width: 600px) {
+  .rt-panel { padding: 16px; }
+  .rt-panel__hint { display: none; }
+}
