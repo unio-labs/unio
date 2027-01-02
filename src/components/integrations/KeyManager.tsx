@@ -18,7 +18,7 @@ interface WalletKeys {
   persistent: boolean;
   error: string | null;
   editing: ApiKeyRecord | null;
-  revealed: { secret: string; name: string } | null;
+  revealed: { id: string; secret: string; name: string } | null;
 }
 const nothingYet = (owner: string | null): WalletKeys => ({
   owner,
@@ -75,7 +75,10 @@ export default function KeyManager() {
   return (
     <div className="ig-stack">
       {/* First, so a new key is in view wherever it was made from: it takes the focus */}
-      {state.revealed && <KeyReveal {...state.revealed} onDismiss={dismiss} />}
+      {state.revealed && (
+        // Starts over with each key, so one key's test is never shown under another
+        <KeyReveal key={state.revealed.id} secret={state.revealed.secret} name={state.revealed.name} onDismiss={dismiss} />
+      )}
 
       <div ref={builderRef} className="ig-builder-anchor">
         <KeyBuilder
@@ -87,7 +90,7 @@ export default function KeyManager() {
           editing={state.editing}
           onCreated={(key, secret) => {
             rememberKey({ key, secret, owner: address });
-            update((s) => ({ keys: [key, ...s.keys], revealed: { secret, name: key.name } }));
+            update((s) => ({ keys: [key, ...s.keys], revealed: { id: key.id, secret, name: key.name } }));
           }}
           onUpdated={(key) => {
             replace(key);

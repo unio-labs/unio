@@ -5,7 +5,7 @@
  * error (the { error: { code, message, issues } } shape from src/lib/api.ts)
  * or can't be reached, so pages handle failures in one way.
  */
-import type { ApiKeyRecord, CreateKeyResponse, ListKeysResponse } from "@/lib/integrations";
+import { ROUTER_MODEL, type ApiKeyRecord, type CreateKeyResponse, type ListKeysResponse } from "@/lib/integrations";
 import { MAX_STACK, PREFERRED_FREE, type JobId, type KeyStack, type KnownModel, type RecommendRequest, type RecommendResponse } from "@/lib/smart-router";
 import type { PaymentRequiredResponse } from "@/lib/payments";
 import { WALLET_REQUIRED, type NonceResponse, type SessionResponse, type VerifyRequest } from "@/lib/auth";
@@ -30,7 +30,8 @@ export class ApiClientError extends Error {
   }
 }
 
-async function request<T>(path: string, init: RequestInit = {}, okStatuses: number[] = []): Promise<T> {
+/** The answer with its headers. Most callers only need `request`. */
+async function send<T>(path: string, init: RequestInit = {}, okStatuses: number[] = []): Promise<{ data: T; headers: Headers }> {
   let res: Response;
   try {
     res = await fetch(BASE + path, {
@@ -41,7 +42,7 @@ async function request<T>(path: string, init: RequestInit = {}, okStatuses: numb
     throw new ApiClientError("Couldn't reach the Unio server. Check your connection and try again.", 0, "network_error");
   }
   const data: unknown = await res.json().catch(() => null);
-  if (res.ok || okStatuses.includes(res.status)) return data as T;
+  if (res.ok || okStatuses.includes(res.status)) return { data: data as T, headers: res.headers };
   const err = (data as ApiError | null)?.error;
   if (err?.code === WALLET_REQUIRED) window.dispatchEvent(new Event(WALLET_REQUIRED_EVENT));
   throw new ApiClientError(
@@ -51,6 +52,8 @@ async function request<T>(path: string, init: RequestInit = {}, okStatuses: numb
     err?.issues,
   );
 }
+
+const request = async <T>(path: string, init?: RequestInit, okStatuses?: number[]): Promise<T> => (await send<T>(path, init, okStatuses)).data;
 
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
 
@@ -144,4 +147,41 @@ export function updateKeyStack(id: string, stack: Partial<KeyStack>): Promise<Ap
 
 export function revokeKey(id: string): Promise<ApiKeyRecord> {
   return request(`/keys/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+/* ------------------------------------------------------------------ */
+/* Trying a key out                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Keeps a test answer short. */
+const TEST_MAX_TOKENS = 200;
+
+export interface KeyTest {
+  /** Empty if the model answered without text. */
+  reply: string;
+  model: string;
+  /** True if the first model failed and another one answered. */
+  switched: boolean;
+  switchReason: string | null;
+  seconds: number;
+}
+
+/** One real request to the gateway with a new key, like the user's own app would send. The key goes in the Authorization header only. */
+export async function testKey(secret: string, prompt: string, signal?: AbortSignal): Promise<KeyTest> {
+  const started = performance.now();
+  const { data, headers } = await send<{ model?: string; choices?: { message?: { content?: string | null } }[] } | null>("/chat/completions", {
+    ...json("POST", { model: ROUTER_MODEL, messages: [{ role: "user", content: prompt }], max_tokens: TEST_MAX_TOKENS }),
+    headers: { Authorization: `Bearer ${secret}` },
+    signal,
+  });
+  const seconds = (performance.now() - started) / 1000;
+  const message = data?.choices?.[0]?.message;
+  if (!message) throw new ApiClientError("The answer didn’t arrive in full. Try again.", 502, "bad_answer");
+  return {
+    reply: message.content?.trim() ?? "",
+    model: headers.get("x-unio-model") ?? data?.model ?? ROUTER_MODEL,
+    switched: headers.get("x-unio-fallback") === "true",
+    switchReason: headers.get("x-unio-fallback-reason"),
+    seconds,
+  };
 }
