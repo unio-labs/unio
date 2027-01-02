@@ -59,7 +59,7 @@ test("sends the prompt with the new key, once, then shows the reply, model and t
   const req = sent[0].request();
   expect(req.method()).toBe("POST");
   expect(req.headers().authorization).toBe(`Bearer ${secret}`);
-  expect(req.postDataJSON()).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Write a haiku about AI models" }], max_tokens: 1000 });
+  expect(req.postDataJSON()).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Write a haiku about AI models" }], max_tokens: 1000, reasoning_effort: "low" });
   expect(urls.join("\n") + logs.join("\n")).not.toContain(secret);
 
   await panel(page).getByRole("link", { name: "Now plug it into your app →" }).click();

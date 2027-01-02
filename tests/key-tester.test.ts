@@ -42,8 +42,14 @@ describe("testKey", () => {
     expect(url).toBe("/api/v1/chat/completions");
     expect(init.method).toBe("POST");
     expect(init.headers).toEqual({ "Content-Type": "application/json", Authorization: `Bearer ${SECRET}` });
-    expect(JSON.parse(String(init.body))).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Hello?" }], max_tokens: 1000 });
+    expect(JSON.parse(String(init.body))).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Hello?" }], max_tokens: 1000, reasoning_effort: "low" });
     for (const log of logs) expect(log).not.toHaveBeenCalled();
+  });
+
+  it("asks for little reasoning, so free reasoning models answer in time", async () => {
+    const fetchMock = server(() => answer("Hi"));
+    await testKey(SECRET, "Hello?");
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1].body))).toHaveProperty("reasoning_effort", "low");
   });
 
   it("reads the reply, model, time and switch from the answer", async () => {

@@ -165,11 +165,15 @@ export interface KeyTest {
   seconds: number;
 }
 
-/** One real request to the gateway with a new key, like the user's own app would send. The key goes in the Authorization header only. */
+/**
+ * One real request to the gateway with a new key, like the user's own app would
+ * send. The key goes in the Authorization header only. Reasoning effort is low,
+ * because free reasoning models otherwise often time out or answer with nothing.
+ */
 export async function testKey(secret: string, prompt: string, signal?: AbortSignal): Promise<KeyTest> {
   const started = performance.now();
   const { data, headers } = await send<{ model?: string; choices?: { message?: { content?: string | null }; finish_reason?: string | null }[] } | null>("/chat/completions", {
-    ...json("POST", { model: ROUTER_MODEL, messages: [{ role: "user", content: prompt }], max_tokens: TEST_MAX_TOKENS }),
+    ...json("POST", { model: ROUTER_MODEL, messages: [{ role: "user", content: prompt }], max_tokens: TEST_MAX_TOKENS, reasoning_effort: "low" }),
     headers: { Authorization: `Bearer ${secret}` },
     signal,
   });
