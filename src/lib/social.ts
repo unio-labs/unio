@@ -1,4 +1,4 @@
-/** Unio's official accounts. Every social link on the site comes from here. */
+/** Unio's official accounts and token. Every social link and the token address on the site come from here. */
 export interface SocialConfig {
   x: string;
   xHandle: string;
@@ -6,13 +6,24 @@ export interface SocialConfig {
   githubLabel: string;
   /** Full https:// address. While it is unset, nothing is shown for it. */
   telegram?: string;
+  tokenTicker: string;
+  /** The official $UNIO contract, in checksummed form. */
+  tokenContractAddress: string;
+  tokenChain: string;
+  tokenExplorerUrl: string;
 }
+
+const TOKEN_CONTRACT_ADDRESS = "0x484e2B1584B9C9f72540183859b097A31D81CCcC";
 
 export const SOCIAL: SocialConfig = {
   x: "https://x.com/unio_ia",
   xHandle: "@unio_ia",
   github: "https://github.com/unio-labs/unio",
   githubLabel: "unio-labs/unio",
+  tokenTicker: "$UNIO",
+  tokenContractAddress: TOKEN_CONTRACT_ADDRESS,
+  tokenChain: "Base",
+  tokenExplorerUrl: `https://basescan.org/token/${TOKEN_CONTRACT_ADDRESS}`,
 };
 
 export interface SocialLink {

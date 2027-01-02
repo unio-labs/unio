@@ -1,7 +1,8 @@
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
+import TokenAddress from "./TokenAddress";
 
-/** The logo and official accounts, at the bottom of every page. */
+/** The logo, token address and official accounts, at the bottom of every page. */
 export default function SiteFooter() {
   return (
     <footer className="footer">
@@ -9,7 +10,10 @@ export default function SiteFooter() {
         <div className="logo footer__brand">
           <Logo size={26} />
         </div>
-        <SocialLinks />
+        <div className="footer__links">
+          <TokenAddress variant="compact" />
+          <SocialLinks />
+        </div>
       </div>
     </footer>
   );

@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Backdrop from "./Backdrop";
 import SiteFooter from "./SiteFooter";
 import SiteNav from "./SiteNav";
+import TokenAddress from "./TokenAddress";
 import FeatureCards from "./home/FeatureCards";
 import KeyStage from "./home/KeyStage";
 
@@ -44,6 +45,7 @@ export default function Landing() {
         </section>
         <div className="content hm" id="main">
           <FeatureCards />
+          <TokenAddress variant="strip" />
         </div>
       </main>
       <SiteFooter />
