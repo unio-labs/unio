@@ -153,11 +153,10 @@ export function revokeKey(id: string): Promise<ApiKeyRecord> {
 /* Trying a key out                                                    */
 /* ------------------------------------------------------------------ */
 
-/** Keeps a test answer short. */
-const TEST_MAX_TOKENS = 200;
+/** Keeps a test answer short, with room for the hidden thinking of reasoning models, which counts too. */
+const TEST_MAX_TOKENS = 1000;
 
 export interface KeyTest {
-  /** Empty if the model answered without text. */
   reply: string;
   model: string;
   /** True if the first model failed and another one answered. */
@@ -169,16 +168,22 @@ export interface KeyTest {
 /** One real request to the gateway with a new key, like the user's own app would send. The key goes in the Authorization header only. */
 export async function testKey(secret: string, prompt: string, signal?: AbortSignal): Promise<KeyTest> {
   const started = performance.now();
-  const { data, headers } = await send<{ model?: string; choices?: { message?: { content?: string | null } }[] } | null>("/chat/completions", {
+  const { data, headers } = await send<{ model?: string; choices?: { message?: { content?: string | null }; finish_reason?: string | null }[] } | null>("/chat/completions", {
     ...json("POST", { model: ROUTER_MODEL, messages: [{ role: "user", content: prompt }], max_tokens: TEST_MAX_TOKENS }),
     headers: { Authorization: `Bearer ${secret}` },
     signal,
   });
   const seconds = (performance.now() - started) / 1000;
-  const message = data?.choices?.[0]?.message;
-  if (!message) throw new ApiClientError("The answer didn’t arrive in full. Try again.", 502, "bad_answer");
+  const choice = data?.choices?.[0];
+  if (!choice?.message) throw new ApiClientError("The answer didn’t arrive in full. Try again.", 502, "bad_answer");
+  const reply = choice.message.content?.trim();
+  if (!reply) {
+    throw choice.finish_reason === "length"
+      ? new ApiClientError("The model ran out of room before answering. Try a shorter question.", 502, "out_of_tokens")
+      : new ApiClientError("The model sent back an empty answer. Try again.", 502, "empty_answer");
+  }
   return {
-    reply: message.content?.trim() ?? "",
+    reply,
     model: headers.get("x-unio-model") ?? data?.model ?? ROUTER_MODEL,
     switched: headers.get("x-unio-fallback") === "true",
     switchReason: headers.get("x-unio-fallback-reason"),

@@ -6,6 +6,9 @@ import { ApiClientError, testKey, type KeyTest } from "@/lib/api-client";
 
 const STARTERS = ["Explain what an API key is in one sentence", "Write a haiku about AI models", "Give me 3 startup name ideas"];
 
+/** Free models can take about 20 seconds, so the button changes its words to show it isn't stuck. */
+const SLOW_MS = 5000;
+
 const friendly = (err: unknown): string => {
   if (!(err instanceof ApiClientError)) return "Something went wrong. Try again.";
   return err.status === 429 ? "You’ve hit today’s free limit. Try again later." : err.message;
@@ -22,6 +25,15 @@ export default function KeyTester({ secret }: { secret: string }) {
   const running = useRef<AbortController | null>(null);
   useEffect(() => () => running.current?.abort(), []);
   const busy = state.step === "busy";
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!busy) return;
+    const timer = window.setTimeout(() => setSlow(true), SLOW_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [busy]);
 
   const send = async () => {
     const text = prompt.trim();
@@ -75,7 +87,7 @@ export default function KeyTester({ secret }: { secret: string }) {
         />
         <button type="submit" className={`btn-primary ig-try__send${busy ? " is-busy" : ""}`} disabled={busy || !prompt.trim()}>
           {busy && <span className="ig-try__spinner" aria-hidden="true" />}
-          {busy ? "Routing…" : "Send test"}
+          {!busy ? "Send test" : slow ? "Still thinking…" : "Routing…"}
         </button>
       </form>
 
@@ -83,7 +95,7 @@ export default function KeyTester({ secret }: { secret: string }) {
         {state.step === "failed" && <p className="ig-error">{state.message}</p>}
         {state.step === "done" && (
           <>
-            <p className="ig-try__reply">{state.test.reply || "Your key works, but the model sent no text this time. Try another question."}</p>
+            <p className="ig-try__reply">{state.test.reply}</p>
             <p className="ig-try__meta">
               Answered by <strong>{state.test.model}</strong> in {state.test.seconds.toFixed(1)}s
             </p>

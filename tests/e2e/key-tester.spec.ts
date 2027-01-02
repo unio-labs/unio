@@ -59,7 +59,7 @@ test("sends the prompt with the new key, once, then shows the reply, model and t
   const req = sent[0].request();
   expect(req.method()).toBe("POST");
   expect(req.headers().authorization).toBe(`Bearer ${secret}`);
-  expect(req.postDataJSON()).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Write a haiku about AI models" }], max_tokens: 200 });
+  expect(req.postDataJSON()).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Write a haiku about AI models" }], max_tokens: 1000 });
   expect(urls.join("\n") + logs.join("\n")).not.toContain(secret);
 
   await panel(page).getByRole("link", { name: "Now plug it into your app →" }).click();
@@ -89,6 +89,32 @@ test("says so in plain words when the limit is reached, and can be sent again", 
   await page.locator(".ig-free__btn").click();
   await expect(page.locator(".ig-keys tbody tr")).toHaveCount(2);
   await expect(panel(page).locator(".ig-try__reply")).toHaveCount(0);
+});
+
+test("a slow model changes the button's words, and an empty reply is explained instead of shown", async ({ page }) => {
+  let release = () => {};
+  await page.route(CHAT, async (route) => {
+    await new Promise<void>((r) => (release = r));
+    await route.fulfill({ json: { model: "body/model", choices: [{ message: { content: "" }, finish_reason: "length" }] } });
+  });
+  await page.clock.install();
+  await makeKey(page);
+  await panel(page).getByPlaceholder("Ask anything…").fill("Hi");
+  await sendButton(page).click();
+  await expect(sendButton(page)).toHaveText("Routing…");
+  await page.clock.runFor(4000);
+  await expect(sendButton(page)).toHaveText("Routing…");
+  await page.clock.runFor(1500);
+  await expect(sendButton(page)).toHaveText("Still thinking…");
+  await expect(sendButton(page)).toBeDisabled();
+  release();
+  await expect(panel(page).locator(".ig-error")).toHaveText("The model ran out of room before answering. Try a shorter question.");
+  await expect(panel(page).locator(".ig-try__reply")).toHaveCount(0);
+
+  // The next wait starts from the first words again
+  await sendButton(page).click();
+  await expect(sendButton(page)).toHaveText("Routing…");
+  release();
 });
 
 test("shows the real gateway's own message for any other error", async ({ page }) => {

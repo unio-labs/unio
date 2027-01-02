@@ -8,7 +8,8 @@ import KeyReveal from "@/components/integrations/KeyReveal";
 import { ApiClientError, testKey } from "@/lib/api-client";
 
 const SECRET = `unio_sk_${"a1b2c3d4".repeat(4)}`;
-const answer = (content: string | null, headers: Record<string, string> = {}) => Response.json({ model: "body/model", choices: [{ message: { content } }] }, { headers });
+const answer = (content: string | null, headers: Record<string, string> = {}, finish_reason = "stop") =>
+  Response.json({ model: "body/model", choices: [{ message: { content }, finish_reason }] }, { headers });
 
 function server(respond: (url: string, init: RequestInit) => Response | Promise<Response>) {
   const fetchMock = vi.fn(async (url: string, init: RequestInit) => respond(url, init));
@@ -41,7 +42,7 @@ describe("testKey", () => {
     expect(url).toBe("/api/v1/chat/completions");
     expect(init.method).toBe("POST");
     expect(init.headers).toEqual({ "Content-Type": "application/json", Authorization: `Bearer ${SECRET}` });
-    expect(JSON.parse(String(init.body))).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Hello?" }], max_tokens: 200 });
+    expect(JSON.parse(String(init.body))).toEqual({ model: "unio/auto", messages: [{ role: "user", content: "Hello?" }], max_tokens: 1000 });
     for (const log of logs) expect(log).not.toHaveBeenCalled();
   });
 
@@ -51,9 +52,16 @@ describe("testKey", () => {
     expect(await testKey(SECRET, "Hello?")).toEqual({ reply: "Hi", model: "header/model", switched: true, switchReason: "upstream_timeout", seconds: 1.34 });
   });
 
-  it("falls back to the model in the body, and copes with an answer without text", async () => {
-    server(() => answer(null, { "x-unio-fallback": "false" }));
-    expect(await testKey(SECRET, "Hello?")).toMatchObject({ reply: "", model: "body/model", switched: false, switchReason: null });
+  it("falls back to the model in the body", async () => {
+    server(() => answer("Hi", { "x-unio-fallback": "false" }));
+    expect(await testKey(SECRET, "Hello?")).toMatchObject({ reply: "Hi", model: "body/model", switched: false, switchReason: null });
+  });
+
+  it.each([null, "", " \n "])("explains an answer without text (%j)", async (content) => {
+    server(() => answer(content, {}, "length"));
+    await expect(testKey(SECRET, "Hello?")).rejects.toThrow("The model ran out of room before answering. Try a shorter question.");
+    server(() => answer(content));
+    await expect(testKey(SECRET, "Hello?")).rejects.toThrow("The model sent back an empty answer. Try again.");
   });
 
   it("passes on the real endpoint's own error message", async () => {
