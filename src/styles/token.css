@@ -1,0 +1,56 @@
+/* ===== The $UNIO token address: homepage strip and footer row =====
+   Built on the globals.css tokens. */
+
+/* A minimum width keeps the button still when "Copy" becomes "Copied" */
+.token-copy { min-width: 68px; white-space: nowrap; }
+
+.token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 24px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--gold-wash), transparent 60%), var(--glass);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+.token-strip__name { color: var(--muted); white-space: nowrap; }
+.token-strip__name strong { color: var(--gold-light); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.token-strip__address { margin-left: auto; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.token-strip .token-copy { min-height: 44px; min-width: 76px; }
+.token-strip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.token-strip__link:hover, .token-strip__link:focus-visible { color: var(--gold-light); }
+
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.token-compact { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+.token-compact__label { color: var(--gold); font-size: 12px; font-weight: 700; }
+.token-compact__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: color .2s;
+}
+.token-compact__link:hover, .token-compact__link:focus-visible { color: var(--text); }
+.token-strip__link:focus-visible, .token-compact__link:focus-visible { border-radius: 6px; outline: 2px solid var(--ice); outline-offset: 2px; }
+
+/* Phones: name and address on one line, the two actions sharing the next */
+@media (max-width: 760px) {
+  .token-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 18px; }
+  .token-strip__address { margin-left: 0; text-align: right; }
+  .token-strip__link { justify-content: center; border: 1px solid var(--gold-line); border-radius: 999px; }
+}

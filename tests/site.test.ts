@@ -1,6 +1,6 @@
 /** What the pages say and link to, rendered on the server like a first visit. */
 import { readdirSync, readFileSync } from "node:fs";
-import { createElement, type ReactElement } from "react";
+import { Children, createElement, isValidElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import DocsPage from "@/app/docs/page";
@@ -8,6 +8,8 @@ import IntegrationsPage from "@/app/integrations/page";
 import HomePage from "@/app/page";
 import RouterPage from "@/app/router/page";
 import SocialLinks from "@/components/SocialLinks";
+import TokenAddress from "@/components/TokenAddress";
+import CopyButton from "@/components/integrations/CopyButton";
 import WalletList from "@/components/wallet/WalletList";
 import WalletProvider from "@/components/wallet/WalletProvider";
 import { WALLET_LOGOS } from "@/components/wallet/wallet-logos";
@@ -168,11 +170,11 @@ describe("official links", () => {
   const X_LINK = /<a class="social__link" href="https:\/\/x\.com\/unio_ia" target="_blank" rel="noopener noreferrer"[^>]*>.*?<\/a>/g;
   const GITHUB_LINK = /<a class="social__link" href="https:\/\/github\.com\/unio-labs\/unio" target="_blank" rel="noopener noreferrer" aria-label="Unio on GitHub">.*?<\/a>/g;
 
-  it.each(PAGES)("%s has one footer with the logo, the X account and the GitHub repository", (path, Page) => {
+  it.each(PAGES)("%s has one footer with the logo, the token, the X account and the GitHub repository", (path, Page) => {
     const footers = page(path, Page).match(/<footer.*?<\/footer>/g)!;
     expect(footers).toHaveLength(1);
     expect(footers[0]).toMatch(/<div class="logo footer__brand"><svg.*?<\/svg>Unio<\/div>/);
-    expect(footers[0].match(/<a /g)).toHaveLength(2);
+    expect(footers[0].match(/<a /g)).toHaveLength(3);
     expect(text(footers[0].match(X_LINK)![0]).trim()).toBe("@unio_ia");
     expect(text(footers[0].match(GITHUB_LINK)![0]).trim()).toBe("unio-labs/unio");
   });
@@ -194,6 +196,36 @@ describe("official links", () => {
     expect(out.match(/<svg/g)).toHaveLength(3);
     expect(text(out).trim()).toBe("@unio_ia unio-labs/unio Telegram");
     expect(out).toContain('href="https://t.me/example"');
+  });
+});
+
+describe("the token address", () => {
+  const ADDRESS = "0x484e2B1584B9C9f72540183859b097A31D81CCcC";
+  const expectToken = (markup: string) => {
+    expect(markup).toMatch(new RegExp(`<button[^>]* aria-label="Copy \\$UNIO address ${ADDRESS}"`));
+    expect(markup).toMatch(new RegExp(`<a [^>]*href="https://basescan\\.org/token/${ADDRESS}" target="_blank" rel="noopener noreferrer"`));
+    expect(text(markup)).toContain("0x484e…CCcC");
+  };
+
+  it("is on the homepage, right under the feature cards", () => {
+    const strip = page("/", HomePage).match(/<\/ul><\/section>(<section class="token-strip".*?<\/section>)/)![1];
+    expectToken(strip);
+    expect(text(strip)).toContain("$UNIO · Base");
+    expect(text(strip)).toContain("Explorer ↗");
+  });
+
+  it.each(PAGES)("is in the footer of %s", (path, Page) => {
+    const footer = page(path, Page).match(/<footer.*?<\/footer>/)![0];
+    expectToken(footer);
+    expect(text(footer)).toContain("CA 0x484e…CCcC Copy");
+  });
+
+  it("copies the full address", () => {
+    for (const variant of ["strip", "compact"] as const) {
+      const buttons = Children.toArray(TokenAddress({ variant }).props.children).filter((c) => isValidElement(c) && c.type === CopyButton);
+      expect(buttons).toHaveLength(1);
+      expect(buttons[0]).toMatchObject({ props: { text: ADDRESS } });
+    }
   });
 });
 
